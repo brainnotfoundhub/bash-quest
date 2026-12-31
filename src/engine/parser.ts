@@ -88,7 +88,7 @@ class Fallo extends Error {
 
 const OPERADORES = ['&&', '||', ';;', ';', '|', '&', '(', ')'];
 const RESERVADAS = new Set(['then', 'elif', 'else', 'fi', 'do', 'done', 'esac', '}']);
-const META = /[\s;|&<>()]/;
+const META = /[ \t\n;|&<>()]/;
 const IDENTIFICADOR = /^[A-Za-z_]\w*$/;
 
 export class Analizador {

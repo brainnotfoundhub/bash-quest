@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SalidaCapturada, Shell, Vfs, deserializarVfs, formatearRuta, resolverRuta, rutaAbsoluta, serializarVfs } from '../src/engine';
+import { SalidaCapturada, Shell, Vfs, deserializarVfs, formatearRuta, politicaDeMision, resolverRuta, rutaAbsoluta, serializarVfs } from '../src/engine';
 
 const ruta = rutaAbsoluta;
 
@@ -19,7 +19,7 @@ describe('frontera del motor', () => {
     expect(serializarVfs(deserializarVfs(serializarVfs(v)))).toEqual(serializarVfs(v));
   });
   it('prompt, permisos y avisos del simulador', async () => {
-    const s = new Shell({ vfs: new Vfs({ home: { neo: { docs: {} } }, root: {}, etc: { shadow: 'x' } }), cwdInicial: '/home/neo/docs' });
+    const s = new Shell({ vfs: new Vfs({ home: { neo: { docs: {} } }, root: {}, etc: { shadow: 'x' } }), cwdInicial: '/home/neo/docs', politica: politicaDeMision(4) });
     const di = async (linea: string) => {
       const salida = new SalidaCapturada();
       return { ...(await s.ejecutar(linea, { salida })), ...salida };

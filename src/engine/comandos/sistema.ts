@@ -181,7 +181,7 @@ export const help: Comando = async (c) => {
 /** Saca como error la ayuda de una orden: es lo que hacen muchas si les falta algo. */
 export async function ayudaComoError(c: Ctx): Promise<void> {
   const t = (await ayudas()).ayuda as Record<string, string>;
-  c.error('FALTA_ARGUMENTO', (t[c.nombre] ?? '').replace(/^\n?/, '').trimEnd());
+  c.error('FALTA_ARGUMENTO', (t[c.nombre === 'apt' ? 'apt-get' : c.nombre] ?? '').replace(/^\n/, '').replace(/\n$/, ''));
 }
 
 /** `orden --help`. `false` si esa orden no tiene ayuda propia. */

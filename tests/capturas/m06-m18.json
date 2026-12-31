@@ -1,0 +1,2139 @@
+{
+ "m06-identidades": [
+  {
+   "orden": "id",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1001(neo) gid=1001(neo) grupos=1001(neo),27(sudo)\n"
+  },
+  {
+   "orden": "whoami",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "neo\n"
+  },
+  {
+   "orden": "id root",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=0(root) gid=0(root) grupos=0(root)\n"
+  },
+  {
+   "orden": "id noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "id: «noexiste»: no existe ese usuario\n"
+  },
+  {
+   "orden": "cat /etc/shadow",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "cat: /etc/shadow: Permiso denegado\n"
+  },
+  {
+   "orden": "cat /etc/gshadow",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "cat: /etc/gshadow: Permiso denegado\n"
+  },
+  {
+   "orden": "ls -l /etc/passwd /etc/group /etc/shadow /etc/gshadow",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rw-r--r-- 1 root root   1191 dic 31 15:16 /etc/group\n-rw-r----- 1 root shadow 1003 dic 31 15:16 /etc/gshadow\n-rw-r--r-- 1 root root   2922 dic 31 15:16 /etc/passwd\n-rw-r----- 1 root shadow 1393 dic 31 15:16 /etc/shadow\n"
+  },
+  {
+   "orden": "sudo -k",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo whoami",
+   "teclas": [
+    "conejo-blanco\n"
+   ],
+   "codigo": 0,
+   "salida": "[sudo] contraseña para neo: \nroot\n"
+  },
+  {
+   "orden": "sudo whoami",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "root\n"
+  },
+  {
+   "orden": "sudo -k",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo whoami",
+   "teclas": [
+    "mala\n",
+    "mala\n",
+    "mala\n"
+   ],
+   "codigo": 1,
+   "salida": "[sudo] contraseña para neo: \nLo siento, pruebe otra vez.\n[sudo] contraseña para neo: \nLo siento, pruebe otra vez.\n[sudo] contraseña para neo: \nsudo: 3 intentos de contraseña incorrectos\n"
+  },
+  {
+   "orden": "sudo -k",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo whoami",
+   "teclas": [
+    "mala\n",
+    "conejo-blanco\n"
+   ],
+   "codigo": 0,
+   "salida": "[sudo] contraseña para neo: \nLo siento, pruebe otra vez.\n[sudo] contraseña para neo: \nroot\n"
+  },
+  {
+   "orden": "sudo",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "usage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]\nusage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user]\n            [-u user] [command [arg ...]]\nusage: sudo [-ABbEHkNnPS] [-r role] [-t type] [-C num] [-D directory]\n            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]\n            [-u user] [VAR=value] [-i | -s] [command [arg ...]]\nusage: sudo -e [-ABkNnS] [-r role] [-t type] [-C num] [-D directory]\n            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]\n            [-u user] file ...\n"
+  },
+  {
+   "orden": "sudo noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "sudo: noexiste: orden no encontrada\n"
+  },
+  {
+   "orden": "sudo cat /etc/shadow | grep neo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "neo:$y$j9T$LQp8rVrKHtJE5tFMjSh3h1$ciyHAaPAkVXvWFaQRMnkQqYzVEih6maahV7amt0nW3A:20818:0:99999:7:::\n"
+  },
+  {
+   "orden": "sudo su",
+   "teclas": [
+    "whoami\n",
+    "pwd\n",
+    "cd\n",
+    "pwd\n",
+    "exit\n"
+   ],
+   "codigo": 0,
+   "salida": "root@nave:/home/neo/m06-identidades# whoami\nroot\nroot@nave:/home/neo/m06-identidades# pwd\n/home/neo/m06-identidades\nroot@nave:/home/neo/m06-identidades# cd\nroot@nave:~# pwd\n/root\nroot@nave:~# exit\nexit\n"
+  },
+  {
+   "orden": "su",
+   "teclas": [
+    "mala\n"
+   ],
+   "codigo": 1,
+   "salida": "Contraseña: \nsu: Fallo de autenticación\n"
+  },
+  {
+   "orden": "su noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "su: el usuario noexiste no existe o la entrada del usuario no contiene todos los campos requeridos\n"
+  }
+ ],
+ "m07-altas-y-bajas": [
+  {
+   "orden": "useradd trinity",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "useradd: Permission denied.\nuseradd: no se pudo bloquear /etc/passwd, inténtelo de nuevo.\n"
+  },
+  {
+   "orden": "sudo useradd trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "id trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1002(trinity) gid=1002(trinity) grupos=1002(trinity)\n"
+  },
+  {
+   "orden": "grep trinity /etc/passwd",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "trinity:x:1002:1002::/home/trinity:/bin/sh\n"
+  },
+  {
+   "orden": "ls /home",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "neo  murci\n"
+  },
+  {
+   "orden": "sudo grep trinity /etc/shadow",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "trinity:!:20818:0:99999:7:::\n"
+  },
+  {
+   "orden": "sudo useradd trinity",
+   "teclas": [],
+   "codigo": 9,
+   "salida": "useradd: el usuario «trinity» ya existe\n"
+  },
+  {
+   "orden": "sudo useradd",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "Modo de uso: useradd [opciones] USUARIO\n             useradd -D\n             useradd -D [opciones]\n\nOpciones:\n      --badname                 do not check for bad names\n  -b, --base-dir DIR_BASE       directorio base para el directorio personal\n                                de la nueva cuenta\n      --btrfs-subvolume-home    use BTRFS subvolume for home directory\n  -c, --comment COMENTARIO      campo GECOS de la nueva cuenta\n  -d, --home-dir DIR_PERSONAL   directorio personal de la nueva cuenta\n  -D, --defaults                imprime o cambia la configuración\n                                predeterminada de useradd\n  -e, --expiredate FECHA_CADUCIDAD  fecha de caducidad de la nueva cuenta\n  -f, --inactive INACTIVO       periodo de inactividad de la contraseña\n                                de la nueva cuenta\n  -F, --add-subids-for-system   add entries to sub[ud]id even when adding a system user\n  -g, --gid GRUPO               nombre o identificador del grupo primario de\n                                la nueva cuenta\n  -G, --groups GRUPOS           lista de grupos suplementarios de la nueva\n                                cuenta\n  -h, --help                    muestra este mensaje de ayuda y termina\n  -k, --skel DIR_SKEL           utiliza este directorio «skeleton» alternativo\n  -K, --key CLAVE=VALOR         sobrescribe los valores predeterminados de\n                                «/etc/login.defs»\n  -l, --no-log-init             no añade el usuario a las bases de datos de\n                                lastlog y faillog\n  -m, --create-home             crea el directorio personal del usuario\n  -M, --no-create-home          no crea el directorio personal del usuario\n  -N, --no-user-group           no crea un grupo con el mismo nombre que el\n                                usuario\n  -o, --non-unique              permite crear usuarios con identificadores\n                                (UID) duplicados (no únicos)\n  -p, --password CONTRASEÑA     contraseña cifrada de la nueva cuenta\n  -r, --system                  crea una cuenta del sistema\n  -R, --root DIR_CHROOT         establece DIR_CHROOT como el directorio\n                                al cual hacer chroot\n  -P, --prefix PREFIX_DIR       prefix directory where are located the /etc/* files\n  -s, --shell CONSOLA           consola de acceso de la nueva cuenta\n  -u, --uid UID                 identificador del usuario de la nueva cuenta\n  -U, --user-group              crea un grupo con el mismo nombre que el\n                                usuario\n  -Z, --selinux-user USUARIO_SE  utiliza el usuario indicado para el usuario\n                                 de SELinux\n      --extrausers              Use the extra users database\n\n"
+  },
+  {
+   "orden": "su trinity",
+   "teclas": [
+    "nada\n"
+   ],
+   "codigo": 1,
+   "salida": "Contraseña: \nsu: Fallo de autenticación\n"
+  },
+  {
+   "orden": "sudo passwd trinity",
+   "teclas": [
+    "abc\n",
+    "abc\n"
+   ],
+   "codigo": 0,
+   "salida": "Nueva contraseña: \nVuelva a escribir la nueva contraseña: \npasswd: contraseña actualizada correctamente\n"
+  },
+  {
+   "orden": "sudo passwd trinity",
+   "teclas": [
+    "abc\n",
+    "abd\n"
+   ],
+   "codigo": 10,
+   "salida": "Nueva contraseña: \nVuelva a escribir la nueva contraseña: \nLas contraseñas no coinciden.\npasswd: Error de manipulación del testigo de autenticación\npasswd: no se ha cambiado la contraseña\n"
+  },
+  {
+   "orden": "passwd trinity",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "passwd: no debe ver o cambiar la información de la contraseña para trinity.\n"
+  },
+  {
+   "orden": "sudo passwd noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "passwd: el usuario «noexiste» no existe\n"
+  },
+  {
+   "orden": "passwd",
+   "teclas": [
+    "mala\n"
+   ],
+   "codigo": 10,
+   "salida": "Cambiando la contraseña de neo.\nContraseña actual: \npasswd: Error de manipulación del testigo de autenticación\npasswd: no se ha cambiado la contraseña\n"
+  },
+  {
+   "orden": "groupadd nave",
+   "teclas": [],
+   "codigo": 10,
+   "salida": "groupadd: Permission denied.\ngroupadd: no se pudo bloquear /etc/group, inténtelo de nuevo.\n"
+  },
+  {
+   "orden": "sudo groupadd nave",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo groupadd nave",
+   "teclas": [],
+   "codigo": 9,
+   "salida": "groupadd: el grupo «nave» ya existe\n"
+  },
+  {
+   "orden": "sudo groupadd zion",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo groupadd",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "Modo de uso: groupadd [opciones] GRUPO\n\nOpciones:\n  -f, --force                   termina si el grupo ya existe, y cancela -g\n                                si el GID ya se está en uso\n  -g, --gid GID                 utiliza GID para el nuevo grupo\n  -h, --help                    muestra este mensaje de ayuda y termina\n  -K, --key CLAVE=VALOR         sobrescribe los valores predeterminados de\n                                «/etc/login.defs»\n  -o, --non-unique              permite crear grupos con GID (no únicos)\n                                duplicados\n  -p, --password CONTRASEÑA     utiliza esta contraseña cifrada para el nuevo\n                                grupo\n  -r, --system                  crea una cuenta del sistema\n  -R, --root DIR_CHROOT         establece DIR_CHROOT como el directorio\n                                al cual hacer chroot\n  -P, --prefix PREFIX_DI        directory prefix\n  -U, --users USERS             list of user members of this group\n      --extrausers              Use the extra users database\n\n"
+  },
+  {
+   "orden": "grep nave /etc/group",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "nave:x:1003:\n"
+  },
+  {
+   "orden": "sudo useradd --group nave morfeo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "id morfeo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1003(morfeo) gid=1005(morfeo) grupos=1005(morfeo),1003(nave)\n"
+  },
+  {
+   "orden": "sudo useradd --group noexiste mouse",
+   "teclas": [],
+   "codigo": 6,
+   "salida": "useradd: el grupo «noexiste» no existe\n"
+  },
+  {
+   "orden": "sudo mkdir /home/mouse",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo useradd -d /home/mouse -s /bin/bash mouse",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "grep mouse /etc/passwd",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "mouse:x:1004:1006::/home/mouse:/bin/bash\n"
+  },
+  {
+   "orden": "sudo useradd -s /bin/noexiste switch",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "useradd: Warning: missing or non-executable shell '/bin/noexiste'\n"
+  },
+  {
+   "orden": "sudo userdel switch",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo adduser tanque",
+   "teclas": [
+    "abc\n",
+    "abc\n",
+    "Tanque\n",
+    "\n",
+    "\n",
+    "\n",
+    "\n",
+    "\n"
+   ],
+   "codigo": 0,
+   "salida": "info: Añadiendo el usuario `tanque' ...\ninfo: Selecting UID/GID from range 1000 to 59999 ...\ninfo: Añadiendo el nuevo grupo `tanque' (1007) ...\ninfo: Adding new user `tanque' (1007) with group `tanque (1007)' ...\ninfo: Creando el directorio personal `/home/tanque' ...\ninfo: Copiando los ficheros desde `/etc/skel' ...\nNueva contraseña: \nVuelva a escribir la nueva contraseña: \npasswd: contraseña actualizada correctamente\nCambiando la información de usuario para tanque\nIntroduzca el nuevo valor, o presione INTRO para el predeterminado\n\tNombre completo []: Tanque\n\tNúmero de habitación []: \n\tTeléfono del trabajo []: \n\tTeléfono de casa []: \n\tOtro []: \n¿Es correcta la información? [S/n] \ninfo: Adding new user `tanque' to supplemental / extra groups `users' ...\ninfo: Añadiendo al usuario `tanque' al grupo `users' ...\n"
+  },
+  {
+   "orden": "id tanque",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1007(tanque) gid=1007(tanque) grupos=1007(tanque),100(users)\n"
+  },
+  {
+   "orden": "ls -al /home/tanque",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "ls: no se puede abrir el directorio '/home/tanque': Permiso denegado\n"
+  },
+  {
+   "orden": "adduser switch",
+   "teclas": [],
+   "codigo": 54,
+   "salida": "fatal: Sólo root puede añadir un usuario o un grupo al sistema.\n"
+  },
+  {
+   "orden": "sudo adduser tanque",
+   "teclas": [],
+   "codigo": 11,
+   "salida": "fatal: El usuario `tanque' ya existe.\n"
+  },
+  {
+   "orden": "sudo adduser Tanque2",
+   "teclas": [],
+   "codigo": 31,
+   "salida": "err: Please enter a username matching the regular expression\n            configured via the NAME_REGEX configuration variable.  Use the\n            `--allow-bad-names' option to relax this check or reconfigure\n            NAME_REGEX in configuration.\n"
+  },
+  {
+   "orden": "sudo usermod -G nave trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "id trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1002(trinity) gid=1002(trinity) grupos=1002(trinity),1003(nave)\n"
+  },
+  {
+   "orden": "sudo usermod -G zion trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "id trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1002(trinity) gid=1002(trinity) grupos=1002(trinity),1004(zion)\n"
+  },
+  {
+   "orden": "sudo usermod -aG nave trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "id trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1002(trinity) gid=1002(trinity) grupos=1002(trinity),1003(nave),1004(zion)\n"
+  },
+  {
+   "orden": "sudo usermod -g zion trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "id trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1002(trinity) gid=1004(zion) grupos=1004(zion),1003(nave)\n"
+  },
+  {
+   "orden": "sudo usermod -G noexiste trinity",
+   "teclas": [],
+   "codigo": 6,
+   "salida": "usermod: el grupo «noexiste» no existe\n"
+  },
+  {
+   "orden": "sudo usermod -G nave noexiste",
+   "teclas": [],
+   "codigo": 6,
+   "salida": "usermod: el usuario «noexiste» no existe\n"
+  },
+  {
+   "orden": "sudo delgroup trinity nave",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "info: Eliminando al usuario `trinity' del grupo `nave' ...\n"
+  },
+  {
+   "orden": "id trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uid=1002(trinity) gid=1004(zion) grupos=1004(zion)\n"
+  },
+  {
+   "orden": "sudo delgroup trinity nave",
+   "teclas": [],
+   "codigo": 42,
+   "salida": "fatal: El usuario `trinity' no es un miembro del grupo nave.\n"
+  },
+  {
+   "orden": "sudo groupdel zion",
+   "teclas": [],
+   "codigo": 8,
+   "salida": "groupdel: no se pudo eliminar el grupo primario del usuario «trinity»\n"
+  },
+  {
+   "orden": "sudo groupdel noexiste",
+   "teclas": [],
+   "codigo": 6,
+   "salida": "groupdel: el grupo «noexiste» no existe\n"
+  },
+  {
+   "orden": "sudo userdel trinity",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "userdel: group trinity not removed because it is not the primary group of user trinity.\n"
+  },
+  {
+   "orden": "sudo groupdel zion",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "sudo userdel noexiste",
+   "teclas": [],
+   "codigo": 6,
+   "salida": "userdel: el usuario «noexiste» no existe\n"
+  },
+  {
+   "orden": "sudo userdel -r tanque",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "userdel: tanque mail spool (/var/mail/tanque) not found\n"
+  },
+  {
+   "orden": "ls /home",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "mouse  neo  murci\n"
+  },
+  {
+   "orden": "sudo userdel -r morfeo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "userdel: morfeo mail spool (/var/mail/morfeo) not found\nuserdel: morfeo directorio personal (/home/morfeo) no encontrado\n"
+  },
+  {
+   "orden": "userdel mouse",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "userdel: Permission denied.\nuserdel: no se pudo bloquear /etc/passwd, inténtelo de nuevo.\n"
+  },
+  {
+   "orden": "sudo userdel -r mouse",
+   "teclas": [],
+   "codigo": 12,
+   "salida": "userdel: mouse mail spool (/var/mail/mouse) not found\nuserdel: /home/mouse no pertenece a mouse, no se eliminará\n"
+  },
+  {
+   "orden": "sudo groupdel nave",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  }
+ ],
+ "m08-permisos": [
+  {
+   "fichero": "practica.sh",
+   "texto": "echo Funciona\n"
+  },
+  {
+   "orden": "touch f.txt ; mkdir carpeta ; echo dato > carpeta/dentro.txt ; echo dato > f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "total 12\ndrwxrwxr-x 2 neo neo 4096 dic 31 15:18 carpeta\n-rw-rw-r-- 1 neo neo    5 dic 31 15:18 f.txt\n-rw-rw-r-- 1 neo neo   14 dic 31 15:18 practica.sh\n"
+  },
+  {
+   "orden": "chmod u+x practica.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l practica.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwxrw-r-- 1 neo neo 14 dic 31 15:18 practica.sh\n"
+  },
+  {
+   "orden": "chmod a+wx practica.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l practica.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwxrwxrwx 1 neo neo 14 dic 31 15:18 practica.sh\n"
+  },
+  {
+   "orden": "chmod a-wx practica.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l practica.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-r--r--r-- 1 neo neo 14 dic 31 15:18 practica.sh\n"
+  },
+  {
+   "orden": "chmod ugo+rwx f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwxrwxrwx 1 neo neo 5 dic 31 15:18 f.txt\n"
+  },
+  {
+   "orden": "chmod go-rwx f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwx------ 1 neo neo 5 dic 31 15:18 f.txt\n"
+  },
+  {
+   "orden": "chmod ugo + rwx f.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: modo inválido: «ugo»\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chmod z+x f.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: modo inválido: «z+x»\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chmod u+z f.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: modo inválido: «u+z»\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chmod +x f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwx--x--x 1 neo neo 5 dic 31 15:18 f.txt\n"
+  },
+  {
+   "orden": "chmod u+x",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: falta un operando después de «u+x»\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chmod",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: falta un operando\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chmod u+x noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: no se puede acceder a 'noexiste': No existe el archivo o el directorio\n"
+  },
+  {
+   "orden": "chmod u+x /etc/passwd",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: cambiando los permisos de '/etc/passwd': Operación no permitida\n"
+  },
+  {
+   "orden": "chmod a-r f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "cat f.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "cat: f.txt: Permiso denegado\n"
+  },
+  {
+   "orden": "chmod u+r-w f.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "echo x >> f.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "bash: f.txt: Permiso denegado\n"
+  },
+  {
+   "orden": "rm f.txt",
+   "teclas": [
+    "n\n"
+   ],
+   "codigo": 0,
+   "salida": "rm: ¿borrar el fichero regular 'f.txt'  protegido contra escritura? (s/n) n\n"
+  },
+  {
+   "orden": "chmod u-x carpeta",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "cd carpeta",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "bash: cd: carpeta: Permiso denegado\n"
+  },
+  {
+   "orden": "ls carpeta",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "ls: no se puede acceder a 'carpeta/dentro.txt': Permiso denegado\ndentro.txt\n"
+  },
+  {
+   "orden": "ls -l carpeta",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "ls: no se puede acceder a 'carpeta/dentro.txt': Permiso denegado\ntotal 0\n-????????? ? ? ? ?            ? dentro.txt\n"
+  },
+  {
+   "orden": "cat carpeta/dentro.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "cat: carpeta/dentro.txt: Permiso denegado\n"
+  },
+  {
+   "orden": "chmod u+x carpeta",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod u-r carpeta",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls carpeta",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "ls: no se puede abrir el directorio 'carpeta': Permiso denegado\n"
+  },
+  {
+   "orden": "cat carpeta/dentro.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "dato\n"
+  },
+  {
+   "orden": "chmod u+r-w carpeta",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "touch carpeta/otro",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "touch: no se puede efectuar `touch' sobre 'carpeta/otro': Permiso denegado\n"
+  },
+  {
+   "orden": "rm carpeta/dentro.txt",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "rm: no se puede borrar 'carpeta/dentro.txt': Permiso denegado\n"
+  },
+  {
+   "orden": "chmod u+w carpeta",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  }
+ ],
+ "m09-octal-y-propietarios": [
+  {
+   "orden": "touch p1.sh p2.sh p3.sh ; mkdir d",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod 440 p1.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod 660 p2.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod 764 p3.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod 751 d",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "total 4\ndrwxr-x--x 2 neo neo 4096 dic 31 15:18 d\n-r--r----- 1 neo neo    0 dic 31 15:18 p1.sh\n-rw-rw---- 1 neo neo    0 dic 31 15:18 p2.sh\n-rwxrw-r-- 1 neo neo    0 dic 31 15:18 p3.sh\n"
+  },
+  {
+   "orden": "chmod 777 p1.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod 000 p2.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "chmod 7 p3.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "total 4\ndrwxr-x--x 2 neo neo 4096 dic 31 15:18 d\n-rwxrwxrwx 1 neo neo    0 dic 31 15:18 p1.sh\n---------- 1 neo neo    0 dic 31 15:18 p2.sh\n-------rwx 1 neo neo    0 dic 31 15:18 p3.sh\n"
+  },
+  {
+   "orden": "chmod 888 p1.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: modo inválido: «888»\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chmod 7777 p1.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l p1.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwsrwsrwt 1 neo neo 0 dic 31 15:18 p1.sh\n"
+  },
+  {
+   "orden": "chmod 777",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: falta un operando después de «777»\nPruebe 'chmod --help' para más información.\n"
+  },
+  {
+   "orden": "chown root p1.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chown: cambiando el propietario de 'p1.sh': Operación no permitida\n"
+  },
+  {
+   "orden": "sudo chown root p1.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l p1.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rwxrwxrwt 1 root neo 0 dic 31 15:18 p1.sh\n"
+  },
+  {
+   "orden": "sudo chown noexiste p1.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chown: usuario inválido: «noexiste»\n"
+  },
+  {
+   "orden": "chgrp root p3.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chgrp: cambiando el grupo de 'p3.sh': Operación no permitida\n"
+  },
+  {
+   "orden": "sudo chgrp root p3.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l p3.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-------rwx 1 neo root 0 dic 31 15:18 p3.sh\n"
+  },
+  {
+   "orden": "sudo chgrp noexiste p3.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chgrp: grupo inválido: «noexiste»\n"
+  },
+  {
+   "orden": "chown",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chown: falta un operando\nPruebe 'chown --help' para más información.\n"
+  },
+  {
+   "orden": "chown root",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chown: falta un operando después de «root»\nPruebe 'chown --help' para más información.\n"
+  },
+  {
+   "orden": "chmod 700 p1.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "chmod: cambiando los permisos de 'p1.sh': Operación no permitida\n"
+  },
+  {
+   "orden": "rm p1.sh",
+   "teclas": [
+    "s\n"
+   ],
+   "codigo": 0,
+   "salida": ""
+  }
+ ],
+ "m10-procesos": [
+  {
+   "orden": "ps",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY          TIME CMD\n   3648 pts/2    00:00:00 bash\n   3654 pts/2    00:00:00 ps\n"
+  },
+  {
+   "orden": "ps -a",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY          TIME CMD\n   2392 pts/0    00:00:00 sudo\n   2394 pts/1    00:00:00 python3\n   3655 pts/2    00:00:00 ps\n"
+  },
+  {
+   "orden": "ps -x | head -8",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY      STAT   TIME COMMAND\n   3648 pts/2    Ss     0:00 bash -i\n   3656 pts/2    R+     0:00 ps -x\n   3657 pts/2    S+     0:00 head -8\n"
+  },
+  {
+   "orden": "ps -a -x -l | head -8",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "F   UID     PID    PPID PRI  NI    VSZ   RSS WCHAN  STAT TTY        TIME COMMAND\n4     0       1       0  20   0  22416 13656 -      Ss   ?          0:01 /sbin/init splash\n1     0       2       0  20   0      0     0 -      S    ?          0:00 [kthreadd]\n1     0       3       2  20   0      0     0 -      S    ?          0:00 [pool_workqueue_release]\n1     0       4       2   0 -20      0     0 -      I<   ?          0:00 [kworker/R-rcu_gp]\n1     0       5       2   0 -20      0     0 -      I<   ?          0:00 [kworker/R-sync_wq]\n1     0       6       2   0 -20      0     0 -      I<   ?          0:00 [kworker/R-kvfree_rcu_reclaim]\n1     0       7       2   0 -20      0     0 -      I<   ?          0:00 [kworker/R-slub_flushwq]\n"
+  },
+  {
+   "orden": "ps -l",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD\n4 S  1001    3648    2394  3  80   0 -  3446 do_wai pts/2    00:00:00 bash\n0 R  1001    3660    3648  0  80   0 -  4098 -      pts/2    00:00:00 ps\n"
+  },
+  {
+   "orden": "ps -u neo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY          TIME CMD\n   3648 pts/2    00:00:00 bash\n   3661 pts/2    00:00:00 ps\n"
+  },
+  {
+   "orden": "ps -u noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "error: no existe el nombre del usuario\n\nUso:\n ps [opciones]\n\n Intente «ps --ayuda <simple|lista|salida|hilos|varios|todo>»\n  o «ps --ayuda <s|l|o|t|m|a>»\n para más texto de ayuda.\n\nPara más información vea ps(1).\n"
+  },
+  {
+   "orden": "ps -u root | head -8",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY          TIME CMD\n      1 ?        00:00:01 systemd\n      2 ?        00:00:00 kthreadd\n      3 ?        00:00:00 pool_workqueue_release\n      4 ?        00:00:00 kworker/R-rcu_gp\n      5 ?        00:00:00 kworker/R-sync_wq\n      6 ?        00:00:00 kworker/R-kvfree_rcu_reclaim\n      7 ?        00:00:00 kworker/R-slub_flushwq\n"
+  },
+  {
+   "orden": "ps -e | head -8",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY          TIME CMD\n      1 ?        00:00:01 systemd\n      2 ?        00:00:00 kthreadd\n      3 ?        00:00:00 pool_workqueue_release\n      4 ?        00:00:00 kworker/R-rcu_gp\n      5 ?        00:00:00 kworker/R-sync_wq\n      6 ?        00:00:00 kworker/R-kvfree_rcu_reclaim\n      7 ?        00:00:00 kworker/R-slub_flushwq\n"
+  },
+  {
+   "orden": "ps -eF | head -8",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "UID          PID    PPID  C    SZ   RSS PSR STIME TTY          TIME CMD\nroot           1       0  0  5604 13656   6 15:15 ?        00:00:01 /sbin/init splash\nroot           2       0  0     0     0   5 15:15 ?        00:00:00 [kthreadd]\nroot           3       2  0     0     0   6 15:15 ?        00:00:00 [pool_workqueue_release]\nroot           4       2  0     0     0   0 15:15 ?        00:00:00 [kworker/R-rcu_gp]\nroot           5       2  0     0     0   0 15:15 ?        00:00:00 [kworker/R-sync_wq]\nroot           6       2  0     0     0   0 15:15 ?        00:00:00 [kworker/R-kvfree_rcu_reclaim]\nroot           7       2  0     0     0   0 15:15 ?        00:00:00 [kworker/R-slub_flushwq]\n"
+  },
+  {
+   "orden": "ps -z",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "error: Opción SysV no soportada\n\nUso:\n ps [opciones]\n\n Intente «ps --ayuda <simple|lista|salida|hilos|varios|todo>»\n  o «ps --ayuda <s|l|o|t|m|a>»\n para más texto de ayuda.\n\nPara más información vea ps(1).\n"
+  },
+  {
+   "orden": "sleep 100 &",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "[1] 3670\n"
+  },
+  {
+   "orden": "sleep 200 &",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "[2] 3671\n"
+  },
+  {
+   "orden": "ps",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "    PID TTY          TIME CMD\n   3648 pts/2    00:00:00 bash\n   3670 pts/2    00:00:00 sleep\n   3671 pts/2    00:00:00 sleep\n   3672 pts/2    00:00:00 ps\n"
+  },
+  {
+   "orden": "kill %1",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "echo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "\n[1]-  Terminado               sleep 100\n"
+  },
+  {
+   "orden": "kill -9 %2",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "echo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "\n[2]+  Terminado (killed)      sleep 200\n"
+  },
+  {
+   "orden": "kill 999999",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "bash: kill: (999999) - No existe el proceso\n"
+  },
+  {
+   "orden": "kill hola",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "bash: kill: hola: los argumentos deben ser IDs de procesos o trabajos\n"
+  },
+  {
+   "orden": "kill",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "kill: modo de empleo: kill [-s id_señal | -n num_señal | -id_señal] pid | idtrabajo ... o kill -l [id_señal]\n"
+  },
+  {
+   "orden": "kill 1",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "bash: kill: (1) - Operación no permitida\n"
+  },
+  {
+   "orden": "sleep 1 & sleep 1.2 ; echo ya",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "[1] 3674\n[1]+  Hecho                   sleep 1\nya\n"
+  },
+  {
+   "orden": "sleep 50",
+   "teclas": [
+    "\u0003"
+   ],
+   "codigo": 130,
+   "salida": "^C\n"
+  },
+  {
+   "orden": "top",
+   "teclas": [
+    "q"
+   ],
+   "codigo": 0,
+   "salida": "top - 15:18:26 up 3 min,  1 user,  load average: 0,60, 0,41, 0,18\nTareas: 297 total,   1 ejecutar,  296 hibernar,    0 detener,    0 zombie\n%Cpu(s):  0,0 us,  0,0 sy,  0,0 ni,100,0 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st \nMiB Mem :   7844,4 total,   5873,7 libre,   1151,0 usado,   1082,5 búf/caché    \nMiB Intercambio:   2048,0 total,   2048,0 libre,      0,0 usado.   6693,5 dispon\n\n    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN    \n   3677 neo       20   0   17384   5908   3656 R  10,0   0,1   0:00.01 top      \n      1 root      20   0   22416  13656   9576 S   0,0   0,2   0:01.17 systemd  \n      2 root      20   0       0      0      0 S   0,0   0,0   0:00.02 kthreadd \n      3 root      20   0       0      0      0 S   0,0   0,0   0:00.00 pool_wo+ \n      4 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      5 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      6 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      7 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      8 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      9 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     10 root      20   0       0      0      0 I   0,0   0,0   0:00.05 kworker+ \n     11 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     12 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     13 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     14 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+ \n     15 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+ \n     16 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+ \n"
+  },
+  {
+   "orden": "top",
+   "teclas": [
+    "\u0003"
+   ],
+   "codigo": 0,
+   "salida": "top - 15:18:28 up 3 min,  1 user,  load average: 0,60, 0,41, 0,18\nTareas: 297 total,   1 ejecutar,  296 hibernar,    0 detener,    0 zombie\n%Cpu(s):  0,0 us,  0,0 sy,  0,0 ni, 98,8 id,  0,0 wa,  0,0 hi,  1,2 si,  0,0 st \nMiB Mem :   7844,4 total,   5874,7 libre,   1149,7 usado,   1082,9 búf/caché    \nMiB Intercambio:   2048,0 total,   2048,0 libre,      0,0 usado.   6694,8 dispon\n\n    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN    \n      1 root      20   0   22416  13656   9576 S   0,0   0,2   0:01.17 systemd  \n      2 root      20   0       0      0      0 S   0,0   0,0   0:00.02 kthreadd \n      3 root      20   0       0      0      0 S   0,0   0,0   0:00.00 pool_wo+ \n      4 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      5 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      6 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      7 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      8 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n      9 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     10 root      20   0       0      0      0 I   0,0   0,0   0:00.05 kworker+ \n     11 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     12 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     13 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker+ \n     14 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+ \n     15 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+ \n     16 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tas+ \n     17 root      20   0       0      0      0 S   0,0   0,0   0:00.01 ksoftir+ \n"
+  },
+  {
+   "orden": "whoami & date",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "[1] 3679\njue 31 dic 2026 15:18:29 CET\nneo\n[1]+  Hecho                   whoami\n"
+  }
+ ],
+ "m11-mantenimiento": [
+  {
+   "orden": "df",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "S.ficheros     bloques de 1K  Usados Disponibles Uso% Montado en\ntmpfs                 803272    1256      802016   1% /run\n/dev/sda3           50770432 9949992    38209036  21% /\ntmpfs                4016348       0     4016348   0% /dev/shm\ntmpfs                   5120       8        5112   1% /run/lock\n/dev/sda2             524252    6288      517964   2% /boot/efi\ntmpfs                 803268     196      803072   1% /run/user/1000\n"
+  },
+  {
+   "orden": "df -h",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "S.ficheros     Tamaño Usados  Disp Uso% Montado en\ntmpfs            785M   1,3M  784M   1% /run\n/dev/sda3         49G   9,5G   37G  21% /\ntmpfs            3,9G      0  3,9G   0% /dev/shm\ntmpfs            5,0M   8,0K  5,0M   1% /run/lock\n/dev/sda2        512M   6,2M  506M   2% /boot/efi\ntmpfs            785M   196K  785M   1% /run/user/1000\n"
+  },
+  {
+   "orden": "df /",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "S.ficheros     bloques de 1K  Usados Disponibles Uso% Montado en\n/dev/sda3           50770432 9949992    38209036  21% /\n"
+  },
+  {
+   "orden": "mkdir datos ; ls /etc > datos/a.txt ; touch datos/b.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "du",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "8\t./datos\n12\t.\n"
+  },
+  {
+   "orden": "du datos",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "8\tdatos\n"
+  },
+  {
+   "orden": "du datos/a.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "4\tdatos/a.txt\n"
+  },
+  {
+   "orden": "du noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "du: no se puede acceder a 'noexiste': No existe el archivo o el directorio\n"
+  },
+  {
+   "orden": "uname",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Linux\n"
+  },
+  {
+   "orden": "uname -a",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Linux nave 6.14.0-37-generic #37~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Nov 20 10:25:38 UTC 2 x86_64 x86_64 x86_64 GNU/Linux\n"
+  },
+  {
+   "orden": "logname",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "murci\n"
+  },
+  {
+   "orden": "apt-get",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "apt 2.8.3 (amd64)\nUso: apt-get [opciones] orden\n     apt-get [opciones] install|remove paq1 [paq2 ...]\n     apt-get [opciones] source paq1 [paq2 ...]\n\napt-get es una interfaz de línea de órdenes para la obtención de\npaquetes y de información sobre ellos de orígenes autenticados y\npara la instalación, actualización y eliminación de paquetes junto\na sus dependencias.\n\nÓrdenes más utilizadas:\n  update - Descarga nuevas listas de paquetes\n  upgrade - Realiza una actualización\n  install - Instala nuevos paquetes (paquete es libc6 y no libc6.deb)\n  reinstall - Reinstala paquetes (el paquete es libc6 y no libc6.deb)\n  remove - Elimina paquetes\n  purge - Elimina y purga paquetes\n  autoremove - Elimina automáticamente todos los paquetes sin utilizar\n  dist-upgrade - Actualiza la distribución, vea apt-get(8)\n  dselect-upgrade - Sigue las selecciones de dselect\n  build-dep - Configura las dependencias de construcción para paquetes fuente\n  satisfy - Satisface la cadena de dependencias\n  clean - Elimina los archivos descargados\n  autoclean - Elimina los archivos descargados antiguos\n  check - Verifica que no haya dependencias incumplidas\n  source - Descarga archivos fuente\n  download - Descarga el paquete binario al directorio actual\n  changelog - Descarga y muestra el informe de cambios para el paquete proporcionado\n\nVea apt-get(8) para más información sobre las órdenes disponibles.\nLas opciones y sintaxis de configuración se detallan en apt.conf(5).\nPuede encontrar información sobre cómo configurar las fuentes en sources.list(5).\nLas elecciones de versión y de paquetes se pueden expresar por medio de apt_preferences(5).\nLos detalles de la seguridad están disponibles en apt-secure(8).\n                                 Este APT tiene poderes de Super Vaca.\n"
+  },
+  {
+   "orden": "apt-get install whois",
+   "teclas": [],
+   "codigo": 100,
+   "salida": "E: No se pudo abrir el fichero de bloqueo «/var/lib/dpkg/lock-frontend» - open (13: Permiso denegado)\nE: No se pudo obtener el bloqueo de la interfaz dpkg (/var/lib/dpkg/lock-frontend). ¿Es usted superusuario?\n"
+  },
+  {
+   "orden": "sudo apt-get install noexiste-paquete",
+   "teclas": [],
+   "codigo": 100,
+   "salida": "Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 100%Leyendo lista de paquetes... Hecho\nCreando árbol de dependencias... 0%Creando árbol de dependencias... 0%Creando árbol de dependencias... 50%Creando árbol de dependencias... 50%Creando árbol de dependencias... Hecho\nLeyendo la información de estado... 0%Leyendo la información de estado... 22%Leyendo la información de estado... Hecho\nE: No se ha podido localizar el paquete noexiste-paquete\n"
+  },
+  {
+   "orden": "tar -cvf copia.tar datos",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "datos/\ndatos/b.txt\ndatos/a.txt\n"
+  },
+  {
+   "orden": "ls",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "copia.tar  datos\n"
+  },
+  {
+   "orden": "tar -tvf copia.tar",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "drwxrwxr-x neo/neo           0 2026-12-31 15:18 datos/\n-rw-rw-r-- neo/neo           0 2026-12-31 15:18 datos/b.txt\n-rw-rw-r-- neo/neo        2400 2026-12-31 15:18 datos/a.txt\n"
+  },
+  {
+   "orden": "tar -czf copia.tar.gz datos",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "ls -l",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "total 20\n-rw-rw-r-- 1 neo neo 10240 dic 31 15:18 copia.tar\n-rw-rw-r-- 1 neo neo  1358 dic 31 15:18 copia.tar.gz\ndrwxrwxr-x 2 neo neo  4096 dic 31 15:18 datos\n"
+  },
+  {
+   "orden": "rm -r datos ; tar -xvf copia.tar",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "datos/\ndatos/b.txt\ndatos/a.txt\n"
+  },
+  {
+   "orden": "ls datos",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "a.txt  b.txt\n"
+  },
+  {
+   "orden": "tar -xzf copia.tar.gz",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "tar",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "tar: Debe especificar una de las opciones `-Acdtrux', '--delete' o '--test-label'\nPruebe 'tar --help' o 'tar --usage' para más información.\n"
+  },
+  {
+   "orden": "tar -cvf copia.tar noexiste",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "tar: noexiste: No se puede efectuar stat: No existe el archivo o el directorio\ntar: Se sale con estado de fallo debido a errores anteriores\n"
+  },
+  {
+   "orden": "tar -xvf noexiste.tar",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "tar: noexiste.tar: No se puede efectuar open: No existe el archivo o el directorio\ntar: Error is not recoverable: exiting now\n"
+  },
+  {
+   "orden": "tar -cvf",
+   "teclas": [],
+   "codigo": 64,
+   "salida": "tar: la opción requiere un argumento -- 'f'\nPruebe 'tar --help' o 'tar --usage' para más información.\n"
+  },
+  {
+   "orden": "tar -cf x.tar",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "tar: Rechazo cobarde a crear un archivo vacío\nPruebe 'tar --help' o 'tar --usage' para más información.\n"
+  },
+  {
+   "orden": "tar -cvf raiz.tar /etc/hostname",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "tar: Eliminando la `/' inicial de los nombres\n/etc/hostname\n"
+  },
+  {
+   "orden": "sudo apt-get update",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0% [Trabajando]               Obj:1 http://archive.ubuntu.com/ubuntu noble InRelease\n0% [Conectando a packages.linuxmint.com (208.77.20.11)] [Esperando las cabecera                                                                               Obj:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease\n0% [Conectando a packages.linuxmint.com (208.77.20.11)] [Esperando las cabecera                                                                               Obj:3 http://security.ubuntu.com/ubuntu noble-security InRelease\n0% [Conectando a packages.linuxmint.com (208.77.20.11)] [Esperando las cabecera                                                                               Obj:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease\n                                                                               0% [Conectando a packages.linuxmint.com (208.77.20.11)]                                                       0% [Esperando las cabeceras]                            Ign:5 http://packages.linuxmint.com zena InRelease\n                            0% [Trabajando]0% [Esperando las cabeceras]0% [Esperando las cabeceras]                            Obj:6 http://packages.linuxmint.com zena Release\n                            0% [Trabajando]0% [Trabajando]20% [Trabajando]                Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 2%Leyendo lista de paquetes... 2%Leyendo lista de paquetes... 4%Leyendo lista de paquetes... 4%Leyendo lista de paquetes... 5%Leyendo lista de paquetes... 5%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 6%Leyendo lista de paquetes... 31%Leyendo lista de paquetes... 31%Leyendo lista de paquetes... 44%Leyendo lista de paquetes... 44%Leyendo lista de paquetes... 47%Leyendo lista de paquetes... 47%Leyendo lista de paquetes... 58%Leyendo lista de paquetes... 58%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 59%Leyendo lista de paquetes... 62%Leyendo lista de paquetes... 62%Leyendo lista de paquetes... 63%Leyendo lista de paquetes... 63%Leyendo lista de paquetes... 65%Leyendo lista de paquetes... 65%Leyendo lista de paquetes... 69%Leyendo lista de paquetes... 69%Leyendo lista de paquetes... 70%Leyendo lista de paquetes... 70%Leyendo lista de paquetes... 73%Leyendo lista de paquetes... 73%Leyendo lista de paquetes... 76%Leyendo lista de paquetes... 76%Leyendo lista de paquetes... 79%Leyendo lista de paquetes... 79%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 80%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 81%Leyendo lista de paquetes... 83%Leyendo lista de paquetes... 83%Leyendo lista de paquetes... 84%Leyendo lista de paquetes... 84%Leyendo lista de paquetes... 86%Leyendo lista de paquetes... 86%Leyendo lista de paquetes... 90%Leyendo lista de paquetes... 90%Leyendo lista de paquetes... 90%Leyendo lista de paquetes... 90%Leyendo lista de paquetes... 93%Leyendo lista de paquetes... 93%Leyendo lista de paquetes... 96%Leyendo lista de paquetes... 96%Leyendo lista de paquetes... 98%Leyendo lista de paquetes... 98%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... 99%Leyendo lista de paquetes... Hecho\n"
+  },
+  {
+   "orden": "apt-get update",
+   "teclas": [],
+   "codigo": 100,
+   "salida": "Leyendo lista de paquetes... 0%Leyendo lista de paquetes... 100%Leyendo lista de paquetes... Hecho\nE: No se pudo abrir el fichero de bloqueo «/var/lib/apt/lists/lock» - open (13: Permiso denegado)\nE: No se pudo bloquear el directorio /var/lib/apt/lists/\nW: Se produjo un problema al desligar el fichero /var/cache/apt/pkgcache.bin - RemoveCaches (13: Permiso denegado)\nW: Se produjo un problema al desligar el fichero /var/cache/apt/srcpkgcache.bin - RemoveCaches (13: Permiso denegado)\n"
+  },
+  {
+   "orden": "sudo shutdown +60",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Shutdown scheduled for Thu 2026-12-31 16:18:36 CET, use 'shutdown -c' to cancel.\n"
+  },
+  {
+   "orden": "sudo shutdown -c",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "shutdown hola",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "Failed to parse time specification: hola\n"
+  }
+ ],
+ "m12-red": [
+  {
+   "orden": "ip address",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host noprefixroute \n       valid_lft forever preferred_lft forever\n2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 08:00:27:aa:bb:cc brd ff:ff:ff:ff:ff:ff\n    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3\n       valid_lft 86206sec preferred_lft 86206sec\n    inet6 fe80::a00:27ff:feaa:bbcc/64 scope global temporary dynamic \n       valid_lft 86208sec preferred_lft 14208sec\n    inet6 fe80::a00:27ff:feaa:bbcc/64 scope global dynamic mngtmpaddr noprefixroute \n       valid_lft 86208sec preferred_lft 14208sec\n    inet6 fe80::a00:27ff:feaa:bbcc/64 scope link noprefixroute \n       valid_lft forever preferred_lft forever\n"
+  },
+  {
+   "orden": "ifconfig",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "enp0s3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500\n        inet 10.0.2.15  netmask 255.255.255.0  broadcast 10.0.2.255\n        inet6 fe80::a00:27ff:feaa:bbcc  prefixlen 64  scopeid 0x20<link>\n        inet6 fe80::a00:27ff:feaa:bbcc  prefixlen 64  scopeid 0x0<global>\n        inet6 fe80::a00:27ff:feaa:bbcc  prefixlen 64  scopeid 0x0<global>\n        ether 08:00:27:aa:bb:cc  txqueuelen 1000  (Ethernet)\n        RX packets 260  bytes 166859 (166.8 KB)\n        RX errors 0  dropped 0  overruns 0  frame 0\n        TX packets 272  bytes 32517 (32.5 KB)\n        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n\nlo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        inet6 ::1  prefixlen 128  scopeid 0x10<host>\n        loop  txqueuelen 1000  (Bucle local)\n        RX packets 78  bytes 9258 (9.2 KB)\n        RX errors 0  dropped 0  overruns 0  frame 0\n        TX packets 78  bytes 9258 (9.2 KB)\n        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n\n"
+  },
+  {
+   "orden": "ifconfig lo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1  netmask 255.0.0.0\n        inet6 ::1  prefixlen 128  scopeid 0x10<host>\n        loop  txqueuelen 1000  (Bucle local)\n        RX packets 78  bytes 9258 (9.2 KB)\n        RX errors 0  dropped 0  overruns 0  frame 0\n        TX packets 78  bytes 9258 (9.2 KB)\n        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0\n\n"
+  },
+  {
+   "orden": "ifconfig noexiste",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "noexiste: error al obtener información sobre la interfaz: Dispositivo no encontrado\n"
+  },
+  {
+   "orden": "ifconfig lo down",
+   "teclas": [],
+   "codigo": 255,
+   "salida": "SIOCSIFFLAGS: Operación no permitida\n"
+  },
+  {
+   "orden": "ping -c 2 localhost",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "PING localhost (127.0.0.1) 56(84) bytes of data.\n64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.020 ms\n64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.032 ms\n\n--- localhost ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1048ms\nrtt min/avg/max/mdev = 0.020/0.026/0.032/0.006 ms\n"
+  },
+  {
+   "orden": "ping localhost",
+   "teclas": [
+    "\u0003"
+   ],
+   "codigo": 0,
+   "salida": "PING localhost (127.0.0.1) 56(84) bytes of data.\n64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.107 ms\n64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.022 ms\n64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.046 ms\n^C\n--- localhost ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2043ms\nrtt min/avg/max/mdev = 0.022/0.058/0.107/0.035 ms\n"
+  },
+  {
+   "orden": "ping noexiste.invalid",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "ping: noexiste.invalid: Nombre o servicio desconocido\n"
+  },
+  {
+   "orden": "ping -c 1 192.0.2.1",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.\n\n--- 192.0.2.1 ping statistics ---\n1 packets transmitted, 0 received, 100% packet loss, time 0ms\n\n"
+  },
+  {
+   "orden": "ping",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "ping: usage error: Se debe especificar la dirección de destino\n"
+  },
+  {
+   "orden": "ping -c 2 google.com",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "PING google.com (172.217.20.238) 56(84) bytes of data.\n64 bytes from muc12s03-in-f14.1e100.net (172.217.20.238): icmp_seq=1 ttl=119 time=10.5 ms\n64 bytes from muc12s03-in-f14.1e100.net (172.217.20.238): icmp_seq=2 ttl=119 time=11.2 ms\n\n--- google.com ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1034ms\nrtt min/avg/max/mdev = 10.536/10.870/11.204/0.334 ms\n"
+  },
+  {
+   "orden": "traceroute localhost",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "traceroute to localhost (127.0.0.1), 30 hops max, 60 byte packets\n 1  localhost (127.0.0.1)  0.211 ms  0.178 ms  0.445 ms\n"
+  },
+  {
+   "orden": "traceroute",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Usage:\n  traceroute [ -46dFITnreAUDV ] [ -f first_ttl ] [ -g gate,... ] [ -i device ] [ -m max_ttl ] [ -N squeries ] [ -p port ] [ -t tos ] [ -l flow_label ] [ -w MAX,HERE,NEAR ] [ -q nqueries ] [ -s src_addr ] [ -z sendwait ] [ --fwmark=num ] host [ packetlen ]\nOptions:\n  -4                          Use IPv4\n  -6                          Use IPv6\n  -d  --debug                 Enable socket level debugging\n  -F  --dont-fragment         Do not fragment packets\n  -f first_ttl  --first=first_ttl\n                              Start from the first_ttl hop (instead from 1)\n  -g gate,...  --gateway=gate,...\n                              Route packets through the specified gateway\n                              (maximum 8 for IPv4 and 127 for IPv6)\n  -I  --icmp                  Use ICMP ECHO for tracerouting\n  -T  --tcp                   Use TCP SYN for tracerouting (default port is 80)\n  -i device  --interface=device\n                              Specify a network interface to operate with\n  -m max_ttl  --max-hops=max_ttl\n                              Set the max number of hops (max TTL to be\n                              reached). Default is 30\n  -N squeries  --sim-queries=squeries\n                              Set the number of probes to be tried\n                              simultaneously (default is 16)\n  -n                          Do not resolve IP addresses to their domain names\n  -p port  --port=port        Set the destination port to use. It is either\n                              initial udp port value for \"default\" method\n                              (incremented by each probe, default is 33434), or\n                              initial seq for \"icmp\" (incremented as well,\n                              default from 1), or some constant destination\n                              port for other methods (with default of 80 for\n                              \"tcp\", 53 for \"udp\", etc.)\n  -t tos  --tos=tos           Set the TOS (IPv4 type of service) or TC (IPv6\n                              traffic class) value for outgoing packets\n  -l flow_label  --flowlabel=flow_label\n                              Use specified flow_label for IPv6 packets\n  -w MAX,HERE,NEAR  --wait=MAX,HERE,NEAR\n                              Wait for a probe no more than HERE (default 3)\n                              times longer than a response from the same hop,\n                              or no more than NEAR (default 10) times than some\n                              next hop, or MAX (default 5.0) seconds (float\n                              point values allowed too)\n  -q nqueries  --queries=nqueries\n                              Set the number of probes per each hop. Default is\n                              3\n  -r                          Bypass the normal routing and send directly to a\n                              host on an attached network\n  -s src_addr  --source=src_addr\n                              Use source src_addr for outgoing packets\n  -z sendwait  --sendwait=sendwait\n                              Minimal time interval between probes (default 0).\n                              If the value is more than 10, then it specifies a\n                              number in milliseconds, else it is a number of\n                              seconds (float point values allowed too)\n  -e  --extensions            Show ICMP extensions (if present), including MPLS\n  -A  --as-path-lookups       Perform AS path lookups in routing registries and\n                              print results directly after the corresponding\n                              addresses\n  -M name  --module=name      Use specified module (either builtin or external)\n                              for traceroute operations. Most methods have\n                              their shortcuts (`-I' means `-M icmp' etc.)\n  -O OPTS,...  --options=OPTS,...\n                              Use module-specific option OPTS for the\n                              traceroute module. Several OPTS allowed,\n                              separated by comma. If OPTS is \"help\", print info\n                              about available options\n  --sport=num                 Use source port num for outgoing packets. Implies\n                              `-N 1'\n  --fwmark=num                Set firewall mark for outgoing packets\n  -U  --udp                   Use UDP to particular port for tracerouting\n                              (instead of increasing the port per each probe),\n                              default port is 53\n  -UL                         Use UDPLITE for tracerouting (default dest port\n                              is 53)\n  -D  --dccp                  Use DCCP Request for tracerouting (default port\n                              is 33434)\n  -P prot  --protocol=prot    Use raw packet of protocol prot for tracerouting\n  --mtu                       Discover MTU along the path being traced. Implies\n                              `-F -N 1'\n  --back                      Guess the number of hops in the backward path and\n                              print if it differs\n  -V  --version               Print version info and exit\n  --help                      Read this help and exit\n\nArguments:\n+     host          The host to traceroute to\n      packetlen     The full packet length (default is the length of an IP\n                    header plus 40). Can be ignored or increased to a minimal\n                    allowed value\n"
+  },
+  {
+   "orden": "traceroute noexiste.invalid",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "noexiste.invalid: Nombre o servicio desconocido\nCannot handle \"host\" cmdline arg `noexiste.invalid' on position 1 (argc 1)\n"
+  },
+  {
+   "orden": "netstat | head -12",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Conexiones activas de Internet (servidores w/o)\nProto  Recib Enviad Dirección local         Dirección remota       Estado      \ntcp        0      0 nave:40328        104.20.28.246:http      TIME_WAIT  \ntcp        0      0 nave:57894        mx.sygnow.net:http      TIME_WAIT  \ntcp        0      0 nave:40324        104.20.28.246:http      TIME_WAIT  \nudp        0      0 nave:bootpc       _gateway:bootps         ESTABLECIDO\nSockets activos de dominio UNIX (servidores w/o)\nProto RefCnt Flags       Type       State         I-Node   Ruta\nunix  3      [ ]         FLUJO      CONECTADO     12921    /run/user/1000/bus\nunix  3      [ ]         FLUJO      CONECTADO     12900    /run/user/1000/bus\nunix  3      [ ]         FLUJO      CONECTADO     5506     \nunix  3      [ ]         FLUJO      CONECTADO     15211    \n"
+  },
+  {
+   "orden": "netstat -a | head -12",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Conexiones activas de Internet (servidores y establecidos)\nProto  Recib Enviad Dirección local         Dirección remota       Estado      \ntcp        0      0 localhost:ipp           0.0.0.0:*               ESCUCHAR   \ntcp        0      0 _localdnsproxy:domain   0.0.0.0:*               ESCUCHAR   \ntcp        0      0 _localdnsstub:domain    0.0.0.0:*               ESCUCHAR   \ntcp        0      0 nave:40328        104.20.28.246:http      TIME_WAIT  \ntcp        0      0 nave:57894        mx.sygnow.net:http      TIME_WAIT  \ntcp        0      0 nave:40324        104.20.28.246:http      TIME_WAIT  \ntcp6       0      0 ip6-localhost:ipp       [::]:*                  ESCUCHAR   \nudp        0      0 _localdnsproxy:domain   0.0.0.0:*                          \nudp        0      0 _localdnsstub:domain    0.0.0.0:*                          \nudp        0      0 nave:bootpc       _gateway:bootps         ESTABLECIDO\n"
+  },
+  {
+   "orden": "whois example.com",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "   Domain Name: EXAMPLE.COM\n   Registry Domain ID: 2336799_DOMAIN_COM-VRSN\n   Registrar WHOIS Server: whois.iana.org\n   Registrar URL: http://res-dom.iana.org\n   Updated Date: 2026-08-14T08:01:43Z\n   Creation Date: 1995-08-14T04:00:00Z\n   Registry Expiry Date: 2027-08-13T04:00:00Z\n   Registrar: RESERVED-Internet Assigned Numbers Authority\n   Registrar IANA ID: 376\n   Registrar Abuse Contact Email:\n   Registrar Abuse Contact Phone:\n   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\n   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\n   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\n   Name Server: ELLIOTT.NS.CLOUDFLARE.COM\n   Name Server: HERA.NS.CLOUDFLARE.COM\n   DNSSEC: signedDelegation\n   DNSSEC DS Data: 2371 13 2 C988EC423E3880EB8DD8A46FE06CA230EE23F35B578D64E78B29C3E1C83D245A\n   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\n>>> Last update of whois database: 2026-12-31T14:18:34Z <<<\n\nFor more information on Whois status codes, please visit https://icann.org/epp\n\nNOTICE: The expiration date displayed in this record is the date the\nregistrar's sponsorship of the domain name registration in the registry is\ncurrently set to expire. This date does not necessarily reflect the expiration\ndate of the domain name registrant's agreement with the sponsoring\nregistrar.  Users may consult the sponsoring registrar's Whois database to\nview the registrar's reported date of expiration for this registration.\n\nTERMS OF USE: You are not authorized to access or query our Whois\ndatabase through the use of electronic processes that are high-volume and\nautomated except as reasonably necessary to register domain names or\nmodify existing registrations; the Data in VeriSign Global Registry\nServices' (\"VeriSign\") Whois database is provided by VeriSign for\ninformation purposes only, and to assist persons in obtaining information\nabout or related to a domain name registration record. VeriSign does not\nguarantee its accuracy. By submitting a Whois query, you agree to abide\nby the following terms of use: You agree that you may use this Data only\nfor lawful purposes and that under no circumstances will you use this Data\nto: (1) allow, enable, or otherwise support the transmission of mass\nunsolicited, commercial advertising or solicitations via e-mail, telephone,\nor facsimile; or (2) enable high volume, automated, electronic processes\nthat apply to VeriSign (or its computer systems). The compilation,\nrepackaging, dissemination or other use of this Data is expressly\nprohibited without the prior written consent of VeriSign. You agree not to\nuse electronic processes that are automated and high-volume to access or\nquery the Whois database except as reasonably necessary to register\ndomain names or modify existing registrations. VeriSign reserves the right\nto restrict your access to the Whois database in its sole discretion to ensure\noperational stability.  VeriSign may restrict or terminate your access to the\nWhois database for failure to abide by these terms of use. VeriSign\nreserves the right to modify these terms at any time.\n\nThe Registry database contains ONLY .COM, .NET, .EDU domains and\nRegistrars.\n% IANA WHOIS server\n% for more information on IANA, visit http://www.iana.org\n% This query returned 1 object\n\ndomain:       EXAMPLE.COM\n\norganisation: Internet Assigned Numbers Authority\n\ncreated:      1992-01-01\nsource:       IANA\n\n"
+  },
+  {
+   "orden": "whois",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "Utilización: whois [OPCION]... OBJETO...\n\n-h EQUIPO, --host EQUIPO  conectar con el servidor EQUIPO\n-p PUERTO, --port PUERTO  conectar al PUERTO\n-I                     consultar whois.iana.org y seguir su redirección\n-H                     no mostrar avisos legales\n      --verbose        explain what is being done\n      --no-recursion   disable recursion from registry to registrar servers\n      --help           display this help and exit\n      --version        output version information and exit\n\nEstas opciones son compatibles con whois.ripe.net y algunos servidores\nsimilares a RIPE:\n-l                     buscar la coincidencia un nivel menos específica\n-L                     buscar coincidencias de niveles menos específicos\n-m                     buscar coincidencias del primer nivel más específico\n-M                     buscar coincidencias de niveles más específicos\n-c                     buscar la coincidencia más pequeña que contenga\n                       un atributo «mnt-irt»\n-x                     coincidencia exacta\n-b                     mostrar rangos IP breves y contacto en caso de abuso\n-B                     no filtrar objetos (mostrar direcciones de correo)\n-G                     no agrupar objetos asociados\n-d                     mostrar objetos de delegación de DNS reverso también\n-i ATRIB[,ATRIB]...    búsqueda inversa del ATRIButo indicado\n-T TIPO[,TIPO]...      sólo buscar objetos del TIPO indicado\n-K                     mostrar sólo claves primarias\n-r                     no buscar información de contacto de forma recursiva\n-R                     mostrar la copia local del objeto del dominio incluso\n                       si contiene una referencia\n-a                     buscar también en todas las réplicas de base de datos\n-s ORIGEN[,ORIGEN]...  buscar en la base de datos replicada desde ORIGEN\n-g ORIGEN:PRIMERO-ÚLTIMO  buscar actualizaciones desde ORIGEN en la serie\n                          PRIMERO a ÚLTIMO\n-t TIPO                solicitar plantilla para el objeto del TIPO indicado\n-v TIPO                solicitar plantilla detallada para el objeto del TIPO\n                        indicado\n-q [versión|orígenes|tipos]  consultar información con el servidor indicado\n"
+  }
+ ],
+ "m13-primer-script": [
+  {
+   "fichero": "miScript.sh",
+   "texto": "#!/bin/bash\n# Este script saluda\necho Tu usuario es\nwhoami\n"
+  },
+  {
+   "orden": "ls -l miScript.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "-rw-rw-r-- 1 neo neo 59 dic 31 15:18 miScript.sh\n"
+  },
+  {
+   "orden": "miScript.sh",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "miScript.sh: no se encontró la orden\n"
+  },
+  {
+   "orden": "./miScript.sh",
+   "teclas": [],
+   "codigo": 126,
+   "salida": "bash: ./miScript.sh: Permiso denegado\n"
+  },
+  {
+   "orden": "bash miScript.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Tu usuario es\nneo\n"
+  },
+  {
+   "orden": "sh miScript.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Tu usuario es\nneo\n"
+  },
+  {
+   "orden": "source miScript.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Tu usuario es\nneo\n"
+  },
+  {
+   "orden": "source",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "bash: source: se requiere un argumento de nombre de archivo\nsource: modo de empleo: source nombredearchivo [argumentos]\n"
+  },
+  {
+   "orden": "chmod +x miScript.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "./miScript.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Tu usuario es\nneo\n"
+  },
+  {
+   "orden": "miScript.sh",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "miScript.sh: no se encontró la orden\n"
+  },
+  {
+   "orden": "./noexiste.sh",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "bash: ./noexiste.sh: No existe el archivo o el directorio\n"
+  },
+  {
+   "orden": "bash noexiste.sh",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "bash: noexiste.sh: No existe el archivo o el directorio\n"
+  },
+  {
+   "orden": "sh noexiste.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "sh: 0: cannot open noexiste.sh: No such file\n"
+  },
+  {
+   "orden": "echo $PATH",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/snap/bin\n"
+  },
+  {
+   "fichero": "malo.sh",
+   "texto": "#!/bin/bash\necho uno\nhola\necho dos\n"
+  },
+  {
+   "orden": "bash malo.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "uno\nmalo.sh: línea 3: hola: orden no encontrada\ndos\n"
+  },
+  {
+   "fichero": "win.sh",
+   "texto": "#!/bin/bash\r\necho hola\r\n"
+  },
+  {
+   "orden": "bash win.sh ; chmod +x win.sh ; ./win.sh",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "hola\nbash: ./win.sh: no se puede ejecutar: no se ha encontrado el fichero requerido\n"
+  }
+ ],
+ "m14-variables": [
+  {
+   "orden": "numero=5",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "echo $numero",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "5\n"
+  },
+  {
+   "orden": "echo $nada",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "\n"
+  },
+  {
+   "orden": "numero = 5",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "numero: no se encontró la orden\n"
+  },
+  {
+   "orden": "nombre=Ana Paz",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "Orden «Paz» no encontrada. Quizá quiso decir:\n  la orden «zaz» del paquete deb «zaz (1.0.1-1)»\nPruebe con: sudo apt install <nombre del paquete deb>\n"
+  },
+  {
+   "orden": "nombre=\"Ana Paz\"",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "echo $nombre ; echo '$nombre' ; echo \"$nombre\"",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Ana Paz\n$nombre\nAna Paz\n"
+  },
+  {
+   "orden": "2cosas=1",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "2cosas=1: no se encontró la orden\n"
+  },
+  {
+   "orden": "año=3",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "año=3: no se encontró la orden\n"
+  },
+  {
+   "orden": "colores=(rojo amarillo azul)",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "echo $colores ; echo ${colores[1]} ; echo ${colores[@]}",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "rojo\namarillo\nrojo amarillo azul\n"
+  },
+  {
+   "orden": "$colores = (rojo azul)",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "bash: error de sintaxis cerca del elemento inesperado `('\n"
+  },
+  {
+   "orden": "$numero=6",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "5=6: no se encontró la orden\n"
+  },
+  {
+   "orden": "echo $HOME ; echo $PWD",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "/home/neo/m14-variables\n/home/neo/m14-variables\n"
+  },
+  {
+   "orden": "read dato",
+   "teclas": [
+    "hola\n"
+   ],
+   "codigo": 0,
+   "salida": "hola\n"
+  },
+  {
+   "orden": "echo $dato",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "hola\n"
+  },
+  {
+   "orden": "read -p \"Nombre: \" n",
+   "teclas": [
+    "Neo\n"
+   ],
+   "codigo": 0,
+   "salida": "Nombre: Neo\n"
+  },
+  {
+   "fichero": "arg.sh",
+   "texto": "#!/bin/bash\necho nombre $0\necho total $#\necho uno $1 dos $2 diez ${10}\necho todos $@\necho todos $*\n"
+  },
+  {
+   "orden": "bash arg.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "nombre arg.sh\ntotal 0\nuno dos diez\ntodos\ntodos\n"
+  },
+  {
+   "orden": "bash arg.sh a b c",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "nombre arg.sh\ntotal 3\nuno a dos b diez\ntodos a b c\ntodos a b c\n"
+  },
+  {
+   "orden": "bash arg.sh \"a b\" c",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "nombre arg.sh\ntotal 2\nuno a b dos c diez\ntodos a b c\ntodos a b c\n"
+  },
+  {
+   "orden": "bash arg.sh 1 2 3 4 5 6 7 8 9 diez",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "nombre arg.sh\ntotal 10\nuno 1 dos 2 diez diez\ntodos 1 2 3 4 5 6 7 8 9 diez\ntodos 1 2 3 4 5 6 7 8 9 diez\n"
+  },
+  {
+   "orden": "ls noexiste",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "ls: no se puede acceder a 'noexiste': No existe el archivo o el directorio\n"
+  },
+  {
+   "orden": "echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "2\n"
+  },
+  {
+   "orden": "echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n"
+  },
+  {
+   "orden": "echo hola mundo",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "hola mundo\n"
+  },
+  {
+   "orden": "echo $_",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "mundo\n"
+  },
+  {
+   "orden": "echo $$",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "4159\n"
+  }
+ ],
+ "m15-calculo": [
+  {
+   "orden": "expr 10 + 10",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "20\n"
+  },
+  {
+   "orden": "expr 10+10",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "10+10\n"
+  },
+  {
+   "orden": "expr 7 / 2",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "3\n"
+  },
+  {
+   "orden": "expr 7 % 2",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  },
+  {
+   "orden": "expr 7 \\* 2",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "14\n"
+  },
+  {
+   "orden": "expr 7 * 2",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "14\n"
+  },
+  {
+   "orden": "expr 7 / 0",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "expr: división por cero\n"
+  },
+  {
+   "orden": "expr hola + 1",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "expr: argumento no entero\n"
+  },
+  {
+   "orden": "expr 2.5 + 1",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "expr: argumento no entero\n"
+  },
+  {
+   "orden": "expr",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "expr: falta un operando\nPruebe 'expr --help' para más información.\n"
+  },
+  {
+   "orden": "expr 5 \\> 3",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  },
+  {
+   "orden": "expr 3 \\> 5",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "0\n"
+  },
+  {
+   "orden": "x=10 ; y=2 ; r=`expr $x - $y` ; echo \"$x menos $y vale $r\"",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "10 menos 2 vale 8\n"
+  },
+  {
+   "orden": "echo 1 + 1",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1 + 1\n"
+  },
+  {
+   "orden": "echo $((1+1)) $[2*3]",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "2 6\n"
+  },
+  {
+   "orden": "echo $((1/0))",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "bash: 1/0: división por 0 (el elemento de error es \"0\")\n"
+  },
+  {
+   "orden": "echo $((2/2])",
+   "teclas": [
+    "\u0003"
+   ],
+   "codigo": 130,
+   "salida": "> ^C\n"
+  },
+  {
+   "orden": "echo $((hola+1))",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  },
+  {
+   "fichero": "dep.sh",
+   "texto": "#!/bin/bash\n# suma\na=2\nb=3\necho $((a+b))\n"
+  },
+  {
+   "orden": "bash -x dep.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "+ a=2\n+ b=3\n+ echo 5\n5\n"
+  },
+  {
+   "orden": "bash -v dep.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "#!/bin/bash\n# suma\na=2\nb=3\necho $((a+b))\n5\n"
+  },
+  {
+   "orden": "sh -c 'echo $[1+1]'",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "$[1+1]\n"
+  }
+ ],
+ "m16-decisiones": [
+  {
+   "orden": "true ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n"
+  },
+  {
+   "orden": "false ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  },
+  {
+   "orden": "test 3 -lt 5 ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n"
+  },
+  {
+   "orden": "[ 3 -gt 5 ] ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  },
+  {
+   "orden": "[ 3 -gt 5]",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "bash: [: falta un `]'\n"
+  },
+  {
+   "orden": "[3 -gt 5 ]",
+   "teclas": [],
+   "codigo": 127,
+   "salida": "[3: no se encontró la orden\n"
+  },
+  {
+   "orden": "[ hola -gt 5 ]",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "bash: [: hola: se esperaba una expresión entera\n"
+  },
+  {
+   "orden": "[ $vacia = si ]",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "bash: [: =: se esperaba un operador unario\n"
+  },
+  {
+   "orden": "[ a = a ] ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n"
+  },
+  {
+   "orden": "[ -d /etc ] ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n"
+  },
+  {
+   "orden": "[ -w /etc/passwd ] ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  },
+  {
+   "orden": "[ hola mundo ]",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "bash: [: hola: se esperaba un operador unario\n"
+  },
+  {
+   "orden": "if [ 1 -eq 1 ] ; then echo si ; else echo no ; fi",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "si\n"
+  },
+  {
+   "fichero": "if1.sh",
+   "texto": "#!/bin/bash\nif [ 1 -eq 1 ]\nthen\necho si\n"
+  },
+  {
+   "orden": "bash if1.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "if1.sh: línea 5: error sintáctico: no se esperaba el final del archivo\n"
+  },
+  {
+   "fichero": "if2.sh",
+   "texto": "#!/bin/bash\nif [ 1 -eq 1 ]\necho si\nfi\n"
+  },
+  {
+   "orden": "bash if2.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "if2.sh: línea 4: error de sintaxis cerca del elemento inesperado `fi'\nif2.sh: línea 4: `fi'\n"
+  },
+  {
+   "fichero": "caso.sh",
+   "texto": "#!/bin/bash\nread -p \"Tecla: \" t\ncase $t in\n[1-9]) echo numero;;\n[a-z]) echo letra;;\n*) echo otra;;\nesac\n"
+  },
+  {
+   "orden": "bash caso.sh",
+   "teclas": [
+    "5\n"
+   ],
+   "codigo": 0,
+   "salida": "Tecla: 5\nnumero\n"
+  },
+  {
+   "orden": "bash caso.sh",
+   "teclas": [
+    "g\n"
+   ],
+   "codigo": 0,
+   "salida": "Tecla: g\nletra\n"
+  },
+  {
+   "orden": "bash caso.sh",
+   "teclas": [
+    "G\n"
+   ],
+   "codigo": 0,
+   "salida": "Tecla: G\notra\n"
+  },
+  {
+   "orden": "bash caso.sh",
+   "teclas": [
+    "Z\n"
+   ],
+   "codigo": 0,
+   "salida": "Tecla: Z\notra\n"
+  },
+  {
+   "orden": "bash caso.sh",
+   "teclas": [
+    "ñ\n"
+   ],
+   "codigo": 0,
+   "salida": "Tecla: ñ\notra\n"
+  },
+  {
+   "orden": "bash caso.sh",
+   "teclas": [
+    "55\n"
+   ],
+   "codigo": 0,
+   "salida": "Tecla: 55\notra\n"
+  },
+  {
+   "fichero": "caso2.sh",
+   "texto": "#!/bin/bash\ncase 1 in\n1) echo uno\n2) echo dos;;\nesac\n"
+  },
+  {
+   "orden": "bash caso2.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "caso2.sh: línea 4: error de sintaxis cerca del elemento inesperado `)'\ncaso2.sh: línea 4: `2) echo dos;;'\n"
+  },
+  {
+   "orden": "bash -c \"exit 3\" ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "3\n"
+  }
+ ],
+ "m17-bucles": [
+  {
+   "orden": "for N in 1 2 3 ; do echo $N ; done",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n2\n3\n"
+  },
+  {
+   "orden": "touch b.txt a.txt",
+   "teclas": [],
+   "codigo": 0,
+   "salida": ""
+  },
+  {
+   "orden": "for A in * ; do echo Fichero $A ; done",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "Fichero a.txt\nFichero b.txt\n"
+  },
+  {
+   "orden": "seq 0 4",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n1\n2\n3\n4\n"
+  },
+  {
+   "orden": "for i in `seq 1 3` ; do echo $i ; done",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n2\n3\n"
+  },
+  {
+   "orden": "for ((i=0;i<3;i++)) ; do echo $i ; done",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n1\n2\n"
+  },
+  {
+   "orden": "n=3 ; i=2 ; echo $n * $i",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "3 a.txt b.txt 2\n"
+  },
+  {
+   "fichero": "for1.sh",
+   "texto": "#!/bin/bash\nfor N in 1 2 3\necho $N\ndone\n"
+  },
+  {
+   "orden": "bash for1.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "for1.sh: línea 3: error de sintaxis cerca del elemento inesperado `echo'\nfor1.sh: línea 3: `echo $N'\n"
+  },
+  {
+   "fichero": "for2.sh",
+   "texto": "for ((i=0;i<3;i++)); do echo $i; done\n"
+  },
+  {
+   "orden": "sh for2.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "for2.sh: 1: Syntax error: Bad for loop variable\n"
+  },
+  {
+   "orden": "bash for2.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "0\n1\n2\n"
+  },
+  {
+   "fichero": "for3.sh",
+   "texto": "#!/bin/bash\nfor N in 1 2 3\ndo\necho $N\n"
+  },
+  {
+   "orden": "bash for3.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "for3.sh: línea 5: error sintáctico: no se esperaba el final del archivo\n"
+  },
+  {
+   "fichero": "w.sh",
+   "texto": "#!/bin/bash\nwhile [ \"$EN\" != \"S\" ]\ndo\nread -p \"Escribe S para salir: \" EN\ndone\n"
+  },
+  {
+   "orden": "bash w.sh",
+   "teclas": [
+    "n\n",
+    "S\n"
+   ],
+   "codigo": 0,
+   "salida": "Escribe S para salir: n\nEscribe S para salir: S\n"
+  },
+  {
+   "orden": "while [ $EN != \"S\" ] ; do read -p \"S: \" ; done",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "bash: [: !=: se esperaba un operador unario\n"
+  },
+  {
+   "orden": "while true ; do sleep 1 ; done",
+   "teclas": [
+    "\u0003"
+   ],
+   "codigo": 130,
+   "salida": "^C\n"
+  }
+ ],
+ "m18-menu": [
+  {
+   "fichero": "fun.sh",
+   "texto": "#!/bin/bash\nfunction area()\n{\necho area $(($1*$1))\n}\narea 5\narea\n"
+  },
+  {
+   "orden": "bash fun.sh",
+   "teclas": [],
+   "codigo": 1,
+   "salida": "area 25\nfun.sh: línea 4: *: error sintáctico: se esperaba un operando (el elemento de error es \"*\")\n"
+  },
+  {
+   "orden": "sh fun.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "fun.sh: 2: Syntax error: \"(\" unexpected\n"
+  },
+  {
+   "fichero": "fun2.sh",
+   "texto": "#!/bin/bash\narea()\n{\necho $1\n}\narea(5)\n"
+  },
+  {
+   "orden": "bash fun2.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "fun2.sh: línea 6: error de sintaxis cerca del elemento inesperado `5'\nfun2.sh: línea 6: `area(5)'\n"
+  },
+  {
+   "fichero": "fun3.sh",
+   "texto": "#!/bin/bash\nsaluda\nsaluda()\n{\necho hola\n}\n"
+  },
+  {
+   "orden": "bash fun3.sh",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "fun3.sh: línea 2: saluda: orden no encontrada\n"
+  },
+  {
+   "fichero": "fun4.sh",
+   "texto": "#!/bin/bash\nsaluda()\n{\necho hola\n"
+  },
+  {
+   "orden": "bash fun4.sh",
+   "teclas": [],
+   "codigo": 2,
+   "salida": "fun4.sh: línea 5: error sintáctico: no se esperaba el final del archivo\n"
+  },
+  {
+   "orden": "id | grep uid=0 ; echo $?",
+   "teclas": [],
+   "codigo": 0,
+   "salida": "1\n"
+  }
+ ]
+}

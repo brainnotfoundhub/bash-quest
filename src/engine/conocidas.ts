@@ -26,6 +26,7 @@ const PAQUETES: Record<string, string> = {
 const REALES: Record<string, [string, string][]> = {
   Date: [['late', 'late (0.1.0-14)'], ['date', COREUTILS], ['kate', 'kate (4:23.08.4-0ubuntu1)']],
   hola: [['lola', 'lola (1.6-1)'], ['cola', 'git-cola (4.3.2-1)']],
+  Paz: [['zaz', 'zaz (1.0.1-1)']],
   chdir: [['cdir', 'cdtool (2.1.8-release-8)'], ['hdir', 'hfsutils (3.2.6-15build2)']],
 };
 

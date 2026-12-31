@@ -147,7 +147,7 @@ export const top: Comando = async (c) => {
     const l = [
       `top - ${hhmm(ahora)}:${dos(ahora.getSeconds())} up 4017 days,  1 user,  load average: ${coma(cpu / 25, 2)}, ${coma(cpu / 30, 2)}, ${coma(cpu / 40, 2)}`,
       `Tareas: ${pad(lista.length)} total, ${pad(activos)} ejecutar, ${pad(lista.length - activos)} hibernar, ${pad(0)} detener, ${pad(0)} zombie`,
-      `%Cpu(s): ${coma(cpu).padStart(4)} us,  0,0 sy,  0,0 ni, ${coma(100 - cpu).padStart(4)} id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st`,
+      `%Cpu(s): ${coma(cpu).padStart(4)} us,  0,0 sy,  0,0 ni,${coma(100 - cpu).padStart(5)} id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st`,
       'MiB Mem :   7844,4 total,   5873,7 libre,   1151,0 usado,   1082,5 búf/caché',
       'MiB Intercambio:   2048,0 total,   2048,0 libre,      0,0 usado.   6693,5 dispon',
       '',
@@ -227,8 +227,7 @@ export const df: Comando = (c) => {
   const filas = ver.map((d) => (h ? [d[0], d[5], d[6], d[7], '', d[4]] : [d[0], String(d[1]), String(d[2]), String(d[3]), '', d[4]]));
   ver.forEach((d, i) => (filas[i][4] = `${Math.ceil((d[2] * 100) / (d[2] + d[3]))}%`));
   const cab = h ? ['S.ficheros', 'Tamaño', 'Usados', 'Disp', 'Uso%', 'Montado en'] : ['S.ficheros', 'bloques de 1K', 'Usados', 'Disponibles', 'Uso%', 'Montado en'];
-  const ancho = cab.map((t, i) => Math.max(t.length, i === 0 ? 14 : 0, ...filas.map((f) => f[i].length)));
-  // La captura deja «Usados» a 7: el ancho lo marca el dato más largo.
+  const ancho = cab.map((t, i) => Math.max(t.length, i === 0 ? 14 : i < 4 ? 5 : 0, ...filas.map((f) => f[i].length)));
   for (const f of [cab, ...filas]) c.escribir(`${f.map((t, i) => (i === 0 ? t.padEnd(ancho[0]) : i === 5 ? t : t.padStart(ancho[i]))).join(' ')}\n`);
   return codigo;
 };
