@@ -1,0 +1,77 @@
+.acceso {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.acceso__caja {
+  width: min(26rem, 100%);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem 1.8rem;
+}
+
+.acceso__caja h1 {
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.acceso__lema {
+  margin: 0.2rem 0 1.2rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.acceso__form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.acceso__form label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.acceso__form input,
+.campo {
+  font: inherit;
+  color: var(--texto);
+  background: var(--bg);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 0.45rem 0.6rem;
+}
+
+.acceso__form input:focus,
+.campo:focus {
+  border-color: var(--acento);
+  outline: none;
+}
+
+.acceso__error {
+  margin: 0;
+  color: var(--error);
+}
+
+.acceso__nota {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+
+.acceso__caja {
+  position: relative;
+  z-index: 1;
+  background: rgb(17 26 20 / 0.94);
+  border-top: 2px solid var(--acento);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+  animation: aparecer 400ms ease-out both;
+}
+
