@@ -2,11 +2,23 @@
 
 import type { RutaAbs } from './rutas';
 
+/** El usuario del alumno. */
 export const USUARIO = 'neo';
 export const EQUIPO = 'nave';
 export const CASA = `/home/${USUARIO}`;
-/** Grupos de `neo`. */
-const GRUPOS = new Set([USUARIO, 'sudo', 'users']);
+
+/** Quién ejecuta las órdenes. */
+export interface Identidad {
+  usuario: string;
+  uid: number;
+  /** Grupo principal. */
+  grupo: string;
+  /** Todos sus grupos, con el principal. */
+  grupos: ReadonlySet<string>;
+}
+
+export const ROOT: Identidad = { usuario: 'root', uid: 0, grupo: 'root', grupos: new Set(['root']) };
+export const NEO: Identidad = { usuario: USUARIO, uid: 1001, grupo: USUARIO, grupos: new Set([USUARIO, 'sudo']) };
 
 export interface Propiedad {
   /** Permisos, p. ej. 0o644. */
@@ -25,21 +37,27 @@ export function propiedadInicial({ partes }: RutaAbs, esCarpeta: boolean): Propi
   return { modo: esCarpeta || programa ? 0o755 : 0o644, dueno: 'root', grupo: 'root' };
 }
 
-/** Lo que crea `neo` (con la umask 002 de Ubuntu). */
-export const propiedadNueva = (esCarpeta: boolean): Propiedad => ({ modo: esCarpeta ? 0o775 : 0o664, dueno: USUARIO, grupo: USUARIO });
+/** Lo que crea alguien: con la umask 002 de Ubuntu, o 022 si es root. */
+export const propiedadNueva = (q: Identidad, esCarpeta: boolean): Propiedad => {
+  const quita = q.uid === 0 ? 0o022 : 0o002;
+  return { modo: (esCarpeta ? 0o777 : 0o666) & ~quita, dueno: q.usuario, grupo: q.grupo };
+};
 
 /** 4 = leer, 2 = escribir, 1 = ejecutar o entrar. */
-export function puede(p: Propiedad, bit: 1 | 2 | 4): boolean {
-  const turno = p.dueno === USUARIO ? 6 : GRUPOS.has(p.grupo) ? 3 : 0;
+export function puede(q: Identidad, p: Propiedad & { tipo: 'fichero' | 'carpeta' }, bit: 1 | 2 | 4): boolean {
+  // root lo puede todo, salvo ejecutar un fichero que nadie puede ejecutar.
+  if (q.uid === 0) return bit !== 1 || p.tipo === 'carpeta' || (p.modo & 0o111) !== 0;
+  const turno = p.dueno === q.usuario ? 6 : q.grupos.has(p.grupo) ? 3 : 0;
   return ((p.modo >> turno) & bit) !== 0;
 }
 
 /** `-rw-rw-r--` */
 export function textoPermisos(esCarpeta: boolean, modo: number): string {
   let s = esCarpeta ? 'd' : '-';
-  for (const t of [6, 3, 0]) {
+  for (const [t, especial, letra] of [[6, 0o4000, 's'], [3, 0o2000, 's'], [0, 0o1000, 't']] as const) {
     const b = (modo >> t) & 7;
-    s += (b & 4 ? 'r' : '-') + (b & 2 ? 'w' : '-') + (b & 1 ? 'x' : '-');
+    const x = modo & especial ? (b & 1 ? letra : letra.toUpperCase()) : b & 1 ? 'x' : '-';
+    s += (b & 4 ? 'r' : '-') + (b & 2 ? 'w' : '-') + x;
   }
-  return modo & 0o1000 ? s.slice(0, 9) + (modo & 1 ? 't' : 'T') : s;
+  return s;
 }

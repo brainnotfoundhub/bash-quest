@@ -17,7 +17,14 @@ export type FsAssert =
       contiene?: string;
       lineas?: string[];
       regex?: string;               // el contenido completo cumple la expresión (flag 'i', sin 'm': ^ es el inicio del fichero)
+      noContiene?: string;
       todasContienen?: string;      // todas las líneas no vacías contienen el texto
+    }
+  | {
+      permisos: string;             // ruta
+      modo?: string;                // en octal: '755'
+      dueno?: string;
+      grupo?: string;
     }
   | { arbolIgual: string; esperado: SeedNode };
 

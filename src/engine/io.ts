@@ -16,7 +16,8 @@ export interface Salida {
 
 /** Teclado del alumno, para las órdenes que preguntan. `null`: Ctrl+C o, si no hay interrupción, Ctrl+D. */
 export interface Entrada {
-  leerLinea(): Promise<string | null>;
+  /** `oculta`: no se ve lo que se escribe (contraseñas). */
+  leerLinea(oculta?: boolean): Promise<string | null>;
   leerTecla(): Promise<string | null>;
   /** Abandona la lectura pendiente, que devuelve `null`. */
   cancelar?(): void;
@@ -60,6 +61,9 @@ export interface Editor {
     ruta: string;
     nombre: string;
     contenido: string;
-    guardar(texto: string): 'ok' | 'ACCESO_DENEGADO';
+    /** Lo que dice el editor al abrirse: «Archivo nuevo», «3 líneas leídas»… */
+    aviso: string;
+    /** Guarda, si se quiere con otro nombre. Devuelve el error o `null`. */
+    guardar(texto: string, otro?: string): string | null;
   }): Promise<void>;
 }

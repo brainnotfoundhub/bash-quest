@@ -1,7 +1,7 @@
 // Crear, copiar, mover y borrar.
 
 import { type RutaAbs, formatearRuta, nombreFinal, rutaPadre } from '../rutas';
-import { propiedadNueva, puede } from '../usuarios';
+import { propiedadNueva } from '../usuarios';
 import type { Carpeta, ErrorVfs, Nodo } from '../vfs';
 import { type Comando, type Ctx, MENSAJE, base, mirar, opciones, prueba, unir } from './comun';
 
@@ -115,7 +115,7 @@ export const rm: Comando = async (c) => {
         codigo = 1;
         continue;
       }
-    } else if (!fuerza && !puede(n.valor, 2)) {
+    } else if (!fuerza && !c.vfs.puede(n.valor, 2)) {
       c.escribir(`rm: ¿borrar el fichero regular '${texto}'  protegido contra escritura? (s/n) `);
       const r = await c.teclado?.leerLinea();
       if (!/^s/i.test(r ?? '')) continue;
@@ -130,7 +130,7 @@ export const rm: Comando = async (c) => {
 /** Borra lo que se puede y avisa de lo que no. */
 function borrar(c: Ctx, madre: Carpeta, n: Nodo, texto: string, mal: (e: ErrorVfs, donde: string) => void): void {
   if (n.tipo === 'carpeta' && n.hijos.size) {
-    if (!puede(n, 2) || !puede(n, 1)) return mal('DENEGADO', texto);
+    if (!c.vfs.puede(n, 2) || !c.vfs.puede(n, 1)) return mal('DENEGADO', texto);
     for (const h of [...n.hijos.values()]) borrar(c, n, h, unir(texto, h.nombre), mal);
     if (n.hijos.size) return;
   }
@@ -146,7 +146,7 @@ export const touch: Comando = (c) => {
     const n = mirar(c, texto);
     let e: ErrorVfs | null = null;
     if (n.ok) {
-      if (puede(n.valor, 2)) n.valor.mtime = c.vfs.reloj.ahora();
+      if (c.vfs.puede(n.valor, 2)) n.valor.mtime = c.vfs.reloj.ahora();
       else e = 'DENEGADO';
     } else if (n.error !== 'NO_EXISTE' || texto.endsWith('/') || texto === '') e = n.error;
     else {
@@ -161,10 +161,10 @@ export const touch: Comando = (c) => {
   return codigo;
 };
 
-/** Copia de un nodo con dueño `neo`. */
+/** Copia de un nodo, con dueño quien la hace. */
 function copiar(c: Ctx, n: Nodo, nombre: string): Nodo {
   const mtime = c.vfs.reloj.ahora();
-  const p = { ...propiedadNueva(n.tipo === 'carpeta'), modo: n.modo & ~0o002 };
+  const p = { ...propiedadNueva(c.vfs.quien, n.tipo === 'carpeta'), modo: n.modo & ~(c.vfs.quien.uid ? 0o002 : 0o022) };
   if (n.tipo === 'fichero') return { tipo: 'fichero', nombre, contenido: n.contenido, mtime, ...p };
   return { tipo: 'carpeta', nombre, mtime, ...p, hijos: new Map([...n.hijos.values()].map((h) => [h.nombre, copiar(c, h, h.nombre)])) };
 }
@@ -232,7 +232,7 @@ const trasladar =
         else mal('ES_CARPETA', `no se puede sobreescribir el directorio '${final}' con un no directorio`);
         continue;
       }
-      if (!mover && !puede(nodo, 4)) {
+      if (!mover && !c.vfs.puede(nodo, 4)) {
         mal('DENEGADO', carpeta ? `no se puede acceder a '${org}': ${MENSAJE.DENEGADO}` : `no se puede abrir '${org}' para lectura: ${MENSAJE.DENEGADO}`);
         continue;
       }
@@ -243,7 +243,7 @@ const trasladar =
           continue;
         }
         if (!mover) {
-          if (!puede(viejo, 2)) noPuede('DENEGADO');
+          if (!c.vfs.puede(viejo, 2)) noPuede('DENEGADO');
           else mezclar(c, nodo as Carpeta, viejo);
           continue;
         }

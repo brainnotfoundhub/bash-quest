@@ -1,5 +1,5 @@
 import { bytesDe, comparar } from '../orden';
-import { puede, textoPermisos } from '../usuarios';
+import { textoPermisos } from '../usuarios';
 import type { Carpeta, Nodo } from '../vfs';
 import { type Ctx, MENSAJE, mirar, opciones, unir } from './comun';
 
@@ -117,7 +117,7 @@ export function listar(c: Ctx): number {
   const conTitulo = rutas.length > 1 || op.has('R');
   let primera = ficheros.length === 0;
   const abrir = (ruta: string, nodo: Carpeta) => {
-    if (!puede(nodo, 4)) {
+    if (!c.vfs.puede(nodo, 4)) {
       c.error('DENEGADO', `${c.nombre}: no se puede abrir el directorio '${ruta}': ${MENSAJE.DENEGADO}`);
       codigo = 2;
       return;

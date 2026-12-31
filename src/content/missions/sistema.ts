@@ -10,7 +10,9 @@ const programa = { contenido: '\x7fELF', mtime: FECHA };
 const programas = (nombres: string) => Object.fromEntries(nombres.split(' ').map((n) => [n, programa]));
 
 export const SISTEMA: VfsSeed = {
-  bin: programas('bash cal cat clear cp date echo file find grep ls man mkdir more mv pwd rm rmdir sort touch who whoami'),
+  bin: programas(
+    'apt apt-get bash cal cat chgrp chmod chown clear cp date df du echo expr false file find grep id ifconfig ip kill ls man mkdir more mv nano netstat passwd ping ps pwd rm rmdir seq sh sleep sort su sudo tar test top touch traceroute true uname who whoami whois',
+  ),
   boot: { grub: {} },
   dev: {},
   etc: {
@@ -57,7 +59,7 @@ export const SISTEMA: VfsSeed = {
   proc: {},
   root: {},
   run: {},
-  sbin: {},
+  sbin: programas('addgroup adduser delgroup deluser groupadd groupdel reboot shutdown useradd userdel usermod'),
   srv: {},
   sys: {},
   tmp: {},

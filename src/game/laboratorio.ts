@@ -44,7 +44,7 @@ function desdeEstado(e: EstadoLaboratorio, politica: Politica): Shell | null {
   try {
     const vfs = deserializarVfs(e.vfs);
     if (!vfs.esCarpeta(rutaAbsoluta(CASA))) return null; // de cuando el usuario era otro
-    const cwd = vfs.esCarpeta(rutaAbsoluta(e.cwd)) ? e.cwd : CWD_LABORATORIO;
+    const cwd = vfs.mirar(rutaAbsoluta(e.cwd)).ok && vfs.esCarpeta(rutaAbsoluta(e.cwd)) ? e.cwd : CWD_LABORATORIO;
     return new Shell({ vfs, cwdInicial: cwd, politica });
   } catch {
     return null;

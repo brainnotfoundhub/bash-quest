@@ -182,11 +182,21 @@ export function comprobarFs(vfs: Vfs, a: FsAssert): string | null {
     const c = n.contenido;
     if (a.igual !== undefined && lineas(c).join('\n') !== lineas(a.igual).join('\n')) return `${a.contenido}: contenido distinto`;
     if (a.contiene !== undefined && !c.includes(a.contiene)) return `${a.contenido}: no contiene ${a.contiene}`;
+    if (a.noContiene !== undefined && c.includes(a.noContiene)) return `${a.contenido}: contiene ${a.noContiene}`;
     if (a.lineas && lineas(c).join('\n') !== a.lineas.join('\n')) return `${a.contenido}: líneas distintas`;
     if (a.regex !== undefined && !new RegExp(a.regex, 'i').test(c)) return `${a.contenido}: no cumple ${a.regex}`;
     if (a.todasContienen !== undefined && !lineas(c).filter((x) => x !== '').every((x) => x.includes(a.todasContienen!))) {
       return `${a.contenido}: no todas las líneas contienen ${a.todasContienen}`;
     }
+    return null;
+  }
+  if ('permisos' in a) {
+    const n = buscar(vfs, a.permisos);
+    if (!n) return `No existe ${a.permisos}`;
+    const modo = n.modo.toString(8);
+    if (a.modo !== undefined && modo !== a.modo) return `${a.permisos}: permisos ${modo}, no ${a.modo}`;
+    if (a.dueno !== undefined && n.dueno !== a.dueno) return `${a.permisos}: dueño ${n.dueno}, no ${a.dueno}`;
+    if (a.grupo !== undefined && n.grupo !== a.grupo) return `${a.permisos}: grupo ${n.grupo}, no ${a.grupo}`;
     return null;
   }
   if ('arbolIgual' in a) {
