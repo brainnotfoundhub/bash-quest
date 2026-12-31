@@ -3,7 +3,9 @@
 import { PAQUETES_APT, instalados, instalar as instalarPaquetes, desinstalar } from '../conocidas';
 import { usuario } from '../cuentas';
 import { type Proceso, procesos } from '../procesos';
+import { PESO, bytesDe } from '../orden';
 import { type RutaAbs, formatearRuta, resolverRuta, rutaAbsoluta } from '../rutas';
+import { type Pieza, desempaquetar, empaquetar } from '../tar';
 import { EQUIPO, textoPermisos } from '../usuarios';
 import type { Carpeta, Nodo } from '../vfs';
 import { type Comando, type Ctx, MENSAJE, mirar, opciones, prueba, unir } from './comun';
@@ -206,12 +208,18 @@ const DISCOS = [
   ['tmpfs', 803268, 196, 803072, '/run/user/1001', '785M', '196K', '785M'],
 ] as const;
 
+type Disco = [string, number, number, number, string, string, string, string];
+
 export const df: Comando = (c) => {
   const o = opciones(c, { cortas: 'hk', largas: { 'human-readable': 'h' }, otras: 'aBHilPtTvx', otrasLargas: ['all', 'inodes', 'type', 'total', 'sync', 'output'] });
   if (!o) return 1;
   let codigo = 0;
-  const ver: (typeof DISCOS)[number][] = [];
-  if (!o.resto.length) ver.push(...DISCOS);
+  // Lo que los ficheros grandes del escenario ocupan de más en el disco.
+  const pesa = (n: Nodo): number => (n.tipo === 'carpeta' ? [...n.hijos.values()].reduce((t, h) => t + pesa(h), 0) : n.contenido.startsWith(PESO) ? bloques(n) : 0);
+  const grande = pesa(c.vfs.raiz);
+  const discos: Disco[] = DISCOS.map((d) => (d[4] === '/' && grande ? [d[0], d[1], d[2] + grande, d[3] - grande, '/', d[5], humano(d[2] + grande), humano(d[3] - grande)] : [...d]));
+  const ver: Disco[] = [];
+  if (!o.resto.length) ver.push(...discos);
   for (const f of o.resto) {
     const r = mirar(c, f);
     if (!r.ok) {
@@ -220,7 +228,7 @@ export const df: Comando = (c) => {
       continue;
     }
     const ruta = formatearRuta(c.resolver(f));
-    ver.push([...DISCOS].filter((d) => d[4] === '/' || ruta === d[4] || ruta.startsWith(`${d[4]}/`)).sort((a, b) => b[4].length - a[4].length)[0]);
+    ver.push(discos.filter((d) => d[4] === '/' || ruta === d[4] || ruta.startsWith(`${d[4]}/`)).sort((a, b) => b[4].length - a[4].length)[0]);
   }
   if (!ver.length) return codigo;
   const h = o.op.has('h');
@@ -232,16 +240,21 @@ export const df: Comando = (c) => {
   return codigo;
 };
 
-const bytes = (t: string) => new TextEncoder().encode(t).length;
-const bloques = (n: Nodo) => (n.tipo === 'carpeta' ? 4 : Math.ceil(bytes(n.contenido) / 4096) * 4);
+/** KiB como los escribe `-h`: 4,0K, 312M, 12G. */
+function humano(k: number): string {
+  const unidad = k < 1024 ? 0 : k < 1024 ** 2 ? 1 : 2;
+  const n = k / 1024 ** unidad;
+  return k === 0 ? '0' : `${n < 10 ? coma(Math.ceil(n * 10) / 10) : Math.ceil(n)}${'KMG'[unidad]}`;
+}
+
+const bloques = (n: Nodo) => (n.tipo === 'carpeta' ? 4 : Math.ceil(bytesDe(n.contenido) / 4096) * 4);
 
 export const du: Comando = (c) => {
   const o = opciones(c, { cortas: 'hsak', largas: { 'human-readable': 'h', summarize: 's', all: 'a' }, otras: '0bBcdDHlLmPStxX', otrasLargas: ['max-depth', 'total', 'bytes', 'exclude'] });
   if (!o) return 1;
   let codigo = 0;
   const linea = (k: number, ruta: string) => {
-    const t = !o.op.has('h') ? String(k) : k === 0 ? '0' : k < 1024 ? (k < 10 ? `${k},0K` : `${k}K`) : k < 10240 ? `${coma(Math.ceil(k / 102.4) / 10)}M` : `${Math.ceil(k / 1024)}M`;
-    c.escribir(`${t}\t${ruta}\n`);
+    c.escribir(`${o.op.has('h') ? humano(k) : k}\t${ruta}\n`);
   };
   const medir = (n: Nodo, ruta: string, primero: boolean): number => {
     let total = bloques(n);
@@ -418,37 +431,6 @@ export const RED_CAIDA = rutaAbsoluta('/run/red-caida');
 
 // ------------------------------------------------------------------ tar
 
-/** El fichero de copia guarda los datos en texto; el tamaño que enseña `ls` se calcula aparte. */
-interface Pieza {
-  ruta: string;
-  tipo: Nodo['tipo'];
-  modo: number;
-  dueno: string;
-  grupo: string;
-  mtime: number;
-  contenido: string;
-}
-const MARCA = 'ustar\u0000';
-const MARCA_GZ = '\u001f\u008b';
-
-/** Relleno para que la copia ocupe lo que ocuparía: bloques de 512 y total múltiplo de 10240. */
-function empaquetar(piezas: Pieza[], gz: boolean): string {
-  const datos = JSON.stringify(piezas);
-  if (gz) return `${MARCA_GZ}${datos}`;
-  const real = Math.ceil((piezas.reduce((s, p) => s + 512 + Math.ceil(bytes(p.contenido) / 512) * 512, 0) + 1024) / 10240) * 10240;
-  const t = `${MARCA}${datos}`;
-  return t + '\u0000'.repeat(Math.max(0, real - bytes(t)));
-}
-function desempaquetar(t: string): { piezas: Pieza[]; gz: boolean } | null {
-  const marca = [MARCA, MARCA_GZ].find((m) => t.startsWith(m));
-  if (!marca) return null;
-  try {
-    return { piezas: JSON.parse(t.slice(marca.length).replace(/\u0000+$/, '')) as Pieza[], gz: marca === MARCA_GZ };
-  } catch {
-    return null;
-  }
-}
-
 const PISTA_TAR = "Pruebe 'tar --help' o 'tar --usage' para más información.";
 
 export const tar: Comando = (c) => {
@@ -599,7 +581,7 @@ export const tar: Comando = (c) => {
       }
       const f = new Date(p.mtime);
       const quien = `${p.dueno}/${p.grupo}`;
-      const tam = String(bytes(p.contenido));
+      const tam = String(bytesDe(p.contenido));
       ancho = Math.max(ancho, 19, quien.length + 1 + tam.length);
       c.escribir(`${textoPermisos(p.tipo === 'carpeta', p.modo)} ${quien}${tam.padStart(ancho - quien.length)} ${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())} ${hhmm(f)} ${p.ruta}\n`);
     }

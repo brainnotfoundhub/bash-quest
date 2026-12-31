@@ -173,4 +173,65 @@ export const EXTRAS: Record<string, ExtraDef> = {
     },
     solucion: { comandos: ['ls -l Puertas', 'sudo chown neo Puertas/p2.txt', 'sudo chgrp nave Puertas/p2.txt', 'chmod 751 Puertas/p2.txt', 'mv Puertas/p2.txt salida.txt'] },
   },
+  m10: {
+    id: 'm10-extra',
+    titulo: 'Smith y sus copias',
+    setup: { run: { extra: texto('3100 1 smith ? 0 terco /usr/sbin/matriz -d', '3101 3100 smith ? 0 renace /usr/bin/agente --copia', '3102 3100 smith ? 0 renace /usr/bin/agente --copia', '3103 3100 smith ? 0 renace /usr/bin/agente --copia', '3110 1 apoc ? 0 - /usr/sbin/contador -d') } },
+    enunciado:
+      'Hay tres `agente` en marcha, y cada vez que cierras uno, sale otro.\n1. Guarda en `agentes.txt` **solo** las líneas de los tres `agente`, con toda su información.\n2. Acaba con quien los lanza. Después, cierra los tres `agente` con **una sola orden**.\n3. El contador de Apoc tiene que seguir vivo.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Los tres agentes', t: 'fs', asserts: [{ contenido: '/home/neo/Maquinas/agentes.txt', regex: r`^(smith +\d+ +3100 [^\n]*agente --copia\n){3}$` }] },
+        { nombre: 'Smith, fuera', t: 'fs', asserts: [{ proceso: 'matriz', vivo: false }, { proceso: 'agente', vivo: false }] },
+        { nombre: 'Los tres en una orden', t: 'ran', patron: r`^sudo\s+kill\s+(-9\s+)?(\d+\s+){2,}\d+$` },
+        { nombre: 'Contador vivo', t: 'fs', asserts: [{ proceso: 'agente', vivo: false }, { proceso: 'contador', vivo: true }] },
+      ],
+    },
+    solucion: { comandos: ['ps -eF | grep "agente --copia" > agentes.txt', 'sudo kill -9 3100', 'sudo kill 3101 3102 3103'] },
+  },
+  m11: {
+    id: 'm11-extra',
+    titulo: 'Plan de evacuación',
+    enunciado:
+      'Deja la bodega lista para un desastre:\n1. Haz **una sola** copia comprimida, `todo.tar.gz`, con `Planos` y `inventario.txt`. La música no, que pesa.\n2. Borra los dos originales.\n3. Recupéralos en un directorio nuevo, `Refugio`, dentro de la bodega.\n4. Guarda en `sistema.txt` toda la información del sistema y, debajo, el usuario que inició la sesión.\n5. Programa el apagado para dentro de **5 minutos**.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Copia sin música', t: 'fs', asserts: [{ contenido: '/home/neo/Bodega/todo.tar.gz', regex: r`^\u001f\u008b(?=[\s\S]*reactor)(?=[\s\S]*inventario)`, noContiene: 'violines' }] },
+        { nombre: 'Originales fuera', t: 'fs', asserts: [{ noExiste: '/home/neo/Bodega/Planos' }, { noExiste: '/home/neo/Bodega/inventario.txt' }] },
+        { nombre: 'Refugio lleno', t: 'fs', asserts: [{ existe: '/home/neo/Bodega/Refugio/Planos/reactor.txt' }, { existe: '/home/neo/Bodega/Refugio/inventario.txt' }] },
+        { nombre: 'Datos del sistema', t: 'fs', asserts: [{ contenido: '/home/neo/Bodega/sistema.txt', regex: r`^Linux nave [^\n]*GNU/Linux\nneo\n$` }] },
+        { nombre: 'Apagado en 5 minutos', t: 'fs', asserts: [{ contenido: '/run/systemd/shutdown/scheduled', contiene: 'MINUTOS=5' }] },
+      ],
+    },
+    solucion: {
+      comandos: [
+        'tar -czf todo.tar.gz Planos inventario.txt',
+        'rm -r Planos inventario.txt',
+        'mkdir Refugio',
+        'cd Refugio',
+        'tar -xzf ../todo.tar.gz',
+        'cd ..',
+        'uname -a > sistema.txt',
+        'logname >> sistema.txt',
+        'sudo shutdown +5',
+      ],
+    },
+  },
+  m12: {
+    id: 'm12-extra',
+    titulo: 'Agenda propia',
+    enunciado:
+      'El equipo mira en `/etc/hosts` antes de preguntar a nadie. Úsalo:\n1. La nave de `10.0.2.30` no contesta porque **nadie la tiene apuntada**. Añade a `/etc/hosts` la línea `10.0.2.30 osiris`, sin borrar lo que hay. Tendrás que ser root para escribir ahí.\n2. Vuelve a ser Neo y pregunta a `osiris` dos veces.\n3. Guarda en `puertos.txt` solo las líneas de `netstat` de las puertas que están a la escucha con `tcp`.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Osiris en la agenda', t: 'fs', asserts: [{ contenido: '/etc/hosts', regex: r`^127\.0\.0\.1 localhost\n[\s\S]*\n10\.0\.2\.30\s+osiris\n$` }] },
+        { nombre: 'Osiris contesta', t: 'ran', patron: r`^ping\s.*osiris`, salida: r`2 packets transmitted, 2 received` },
+        { nombre: 'Puertas a la escucha', t: 'fs', asserts: [{ contenido: '/home/neo/Antena/puertos.txt', regex: r`^(tcp6? [^\n]*ESCUCHAR *\n){3}$` }] },
+      ],
+    },
+    solucion: { comandos: ['sudo su', 'echo 10.0.2.30 osiris >> /etc/hosts', 'exit', 'ping -c 2 osiris', 'netstat -a | grep tcp | grep ESCUCHAR > puertos.txt'] },
+  },
 };

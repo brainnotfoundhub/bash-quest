@@ -36,13 +36,14 @@ export const redCaida = (vfs: Vfs) => vfs.leerFichero(RED_CAIDA).ok;
 /** Dirección de un nombre: primero /etc/hosts, luego el servidor de nombres. */
 function buscarDestino(c: Ctx, nombre: string): Destino | 'desconocido' | 'sin-red' {
   const hosts = c.vfs.leerFichero(rutaAbsoluta('/etc/hosts'));
-  const fijo = hosts.ok ? hosts.valor.split('\n').map((l) => l.replace(/#.*/, '').trim().split(/\s+/)).find((l) => l.slice(1).includes(nombre)) : undefined;
+  const apuntados = hosts.ok ? hosts.valor.split('\n').map((l) => l.replace(/#.*/, '').trim().split(/\s+/)) : [];
+  const fijo = apuntados.find((l) => l.length > 1 && l.includes(nombre));
   const ip = fijo?.[0] ?? (/^\d{1,3}(\.\d{1,3}){3}$/.test(nombre) && nombre.split('.').every((n) => +n < 256) ? nombre : undefined);
   if (ip) {
-    if (ip.startsWith('127.')) return { ...CASA, ip, inverso: ip === '127.0.0.1' ? 'localhost' : fijo ? nombre : undefined };
+    if (ip.startsWith('127.')) return { ...CASA, ip, inverso: ip === '127.0.0.1' ? 'localhost' : fijo?.[1] };
     if (ip === IP) return { ...CASA, ip, inverso: EQUIPO };
     if (redCaida(c.vfs)) return 'sin-red';
-    const inverso = fijo ? nombre : undefined;
+    const inverso = fijo?.[1];
     if (ip === PUERTA) return { ip, inverso: '_gateway', ms: 0.4, ttl: 255, saltos: [] };
     const conocido = Object.values(NOMBRES).find((d) => d.ip === ip);
     if (conocido) return conocido;
