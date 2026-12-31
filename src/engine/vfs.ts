@@ -97,6 +97,14 @@ export class Vfs {
 
   private sembrar(carpeta: Carpeta, arbol: SemillaVfs, base: string[]): void {
     for (const [nombre, valor] of Object.entries(arbol)) {
+      // `'.'` lleva el dueño y los permisos de la propia carpeta.
+      if (nombre === '.' && typeof valor === 'object') {
+        const { modo, dueno, grupo } = valor as FicheroSemilla;
+        carpeta.modo = modo ?? carpeta.modo;
+        carpeta.dueno = dueno ?? carpeta.dueno;
+        carpeta.grupo = grupo ?? dueno ?? carpeta.grupo;
+        continue;
+      }
       if (nombre === '' || nombre === '.' || nombre === '..' || nombre.includes('/')) throw new Error(`Nombre no válido en la semilla: ${nombre}`);
       if (esFicheroSemilla(valor)) {
         const inicial = propiedadInicial({ partes: [...base, nombre] }, false);

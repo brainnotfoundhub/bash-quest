@@ -421,7 +421,7 @@ function Mision({ m }: { m: MissionDef }) {
               key={`escena-${fase.t}-${escena.i}`}
               id={`escena-${fase.t}-${escena.i}`}
               linea={linea}
-              etiqueta={fase.t === 'resultado' ? 'Misión completada' : `Misión ${m.numero}`}
+              etiqueta={linea.rotulo ?? (fase.t === 'resultado' ? 'Misión completada' : `Misión ${m.numero}`)}
               boton={escena.i + 1 < escena.lineas.length ? 'Continuar' : fase.t === 'resultado' ? 'Cerrar' : '¡Vamos!'}
               alSeguir={seguirEscena}
             />

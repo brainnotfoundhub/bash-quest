@@ -6,6 +6,7 @@ import { COMANDOS_MOTOR, INTERNAS, SOLO_INTERNAS } from './comandos';
 import { type Ctx, Fuente, MENSAJE, mirar as mirarDesde } from './comandos/comun';
 import { ORDENES_SHELL } from './comandos/internas';
 import { ayudaDe } from './comandos/sistema';
+import { identidad } from './cuentas';
 import { FUERA, mensajeNoEncontrada, paqueteQueFalta } from './conocidas';
 import type { CodigoError } from './errores';
 import { Estado } from './estado';
@@ -118,7 +119,7 @@ export class Shell {
     this.maximo = opciones.maxPasosScript ?? 100_000;
     const cwd = rutaAbsoluta(opciones.cwdInicial);
     if (!this.vfs.esCarpeta(cwd)) throw new Error(`La carpeta inicial no existe: ${opciones.cwdInicial}`);
-    this.pila = opciones.foto?.map((e) => e.copia()) ?? [Estado.deUsuario(this.vfs, NEO, cwd)];
+    this.pila = opciones.foto?.map((e) => e.copia()) ?? [Estado.deUsuario(this.vfs, identidad(this.vfs, NEO.usuario) ?? NEO, cwd)];
     if (!opciones.foto) this.pila[0].pid = this.pid - 2;
     this.pid = Math.max(this.pid, ...this.pila.map((e) => e.pid));
     this.vfs.quien = this.actual.quien;

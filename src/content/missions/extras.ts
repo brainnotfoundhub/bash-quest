@@ -1,6 +1,6 @@
 // Retos extra: uno por misión, con el id de la misión como clave. Más difíciles, sin tutorial ni pistas.
 
-import { texto } from './sistema';
+import { cuentas, texto } from './sistema';
 import { type ExtraDef, r } from './types';
 
 export const EXTRAS: Record<string, ExtraDef> = {
@@ -98,5 +98,79 @@ export const EXTRAS: Record<string, ExtraDef> = {
       ],
     },
     solucion: { comandos: ['grep Mouse registro.txt | grep entrada | grep "[23][90]/12" | sort > mouse.txt'] },
+  },
+  m06: {
+    id: 'm06-extra',
+    titulo: 'El otro número cero',
+    setup: { etc: cuentas({ servicio: { uid: 0, casa: '/tmp', clave: 'blanco' } }) },
+    enunciado:
+      'El Arquitecto sospecha que hay **otro root**: alguien con un nombre inocente y el UID **0**.\n1. Encuéntralo y guarda en `ceros.txt` **solo** las líneas de `/etc/passwd` de quienes tienen UID 0, ordenadas por nombre.\n2. Averigua si puede entrar: guarda en `clave.txt` su línea de `/etc/shadow`.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Los dos ceros', t: 'fs', asserts: [{ contenido: '/home/neo/ceros.txt', regex: r`^root:x:0:[^\n]*\nservicio:x:0:[^\n]*\n$` }] },
+        { nombre: 'Su clave', t: 'fs', asserts: [{ contenido: '/home/neo/clave.txt', regex: r`^servicio:\$[^\n]*\n$` }] },
+      ],
+    },
+    solucion: { comandos: ['grep x:0: /etc/passwd | sort > ceros.txt', 'sudo grep servicio /etc/shadow > clave.txt'], respuestas: ['conejo'] },
+  },
+  m07: {
+    id: 'm07-extra',
+    titulo: 'Mudanza de grupo',
+    enunciado:
+      'La nave se queda sin `puente` y sin `armas`, y todo pasa a un grupo nuevo, `cubierta`.\n1. Crea `cubierta` y mete en él a quienes estaban en `puente` o en `armas`, **sin tocar** sus demás grupos.\n2. Borra los dos grupos viejos.\n3. Crea la cuenta `cypher` con carpeta `/home/cypher`, sin `useradd`, y deja que `cubierta` sea su **único** grupo secundario.\n4. Guarda en `cubierta.txt` la línea del grupo nuevo.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Trinity y Switch en cubierta', t: 'fs', asserts: [{ usuario: 'trinity', grupos: ['cubierta', 'nave'] }, { usuario: 'switch', grupos: ['cubierta', 'nave'] }] },
+        { nombre: 'Grupos viejos fuera', t: 'fs', asserts: [{ noHayGrupo: 'puente' }, { noHayGrupo: 'armas' }] },
+        { nombre: 'Cypher, solo en cubierta', t: 'fs', asserts: [{ usuario: 'cypher', casa: '/home/cypher', grupos: ['cubierta'], sinGrupos: ['users', 'nave', 'sudo'] }, { esCarpeta: '/home/cypher' }] },
+        { nombre: 'Sin useradd', t: 'nunca', patron: r`useradd` },
+        { nombre: 'Línea guardada', t: 'fs', asserts: [{ contenido: '/home/neo/cubierta.txt', regex: r`^cubierta:x:\d+:(?=.*trinity)(?=.*switch)(?=.*cypher)[^\n]*\n$` }] },
+      ],
+    },
+    solucion: {
+      comandos: [
+        'sudo groupadd cubierta',
+        'sudo usermod -aG cubierta trinity',
+        'sudo usermod -aG cubierta switch',
+        'sudo groupdel puente',
+        'sudo groupdel armas',
+        'sudo adduser cypher',
+        'sudo usermod -G cubierta cypher',
+        'grep cubierta /etc/group > cubierta.txt',
+      ],
+      respuestas: ['filete', 'filete', '', '', '', '', '', 's'],
+    },
+  },
+  m08: {
+    id: 'm08-extra',
+    titulo: 'Buzón de sugerencias',
+    enunciado:
+      'Smith quiere un buzón: un directorio `Buzon` donde **los demás** puedan entrar y dejar papeles, pero **sin poder ver** la lista de lo que hay. Tú, de todo. Tu grupo, nada.\n\nDespués, deja dentro `queja.txt`, un fichero que solo tú puedas leer y que **nadie** pueda cambiar.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Buzón a ciegas', t: 'fs', asserts: [{ esCarpeta: '/home/neo/Pasillos/Buzon' }, { permisos: '/home/neo/Pasillos/Buzon', modo: '703' }] },
+        { nombre: 'Queja protegida', t: 'fs', asserts: [{ permisos: '/home/neo/Pasillos/Buzon/queja.txt', modo: '400' }] },
+      ],
+    },
+    solucion: { comandos: ['mkdir Buzon', 'chmod g-rwx Buzon', 'chmod o-r Buzon', 'chmod o+wx Buzon', 'touch Buzon/queja.txt', 'chmod a-w Buzon/queja.txt', 'chmod go-r Buzon/queja.txt'] },
+  },
+  m09: {
+    id: 'm09-extra',
+    titulo: 'La puerta 512',
+    setup: { home: { neo: { Cerrajeria: { Puertas: { 'p1.txt': { contenido: texto('Pared.'), modo: 0o644 }, 'p2.txt': { contenido: texto('Salida.'), modo: 0o512, dueno: 'root' }, 'p3.txt': { contenido: texto('Pared.'), modo: 0o521 } } } } } },
+    enunciado:
+      'En `Puertas` hay tres. La buena es la que tiene la clave **512**. Léela con `ls -l`, sin abrir las otras.\n1. Hazla tuya y del grupo `nave`.\n2. Ponle la clave en la que tú lees, escribes y ejecutas; tu grupo lee y ejecuta; y los demás solo ejecutan.\n3. Muévela aquí con el nombre `salida.txt`.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Puerta correcta', t: 'fs', asserts: [{ contenido: '/home/neo/Cerrajeria/salida.txt', contiene: 'Salida' }, { noExiste: '/home/neo/Cerrajeria/Puertas/p2.txt' }] },
+        { nombre: 'Dueño, grupo y clave', t: 'fs', asserts: [{ permisos: '/home/neo/Cerrajeria/salida.txt', modo: '751', dueno: 'neo', grupo: 'nave' }] },
+        { nombre: 'Las otras, sin abrir', t: 'nunca', patron: r`(cat|more)\s.*p[13*?]` },
+      ],
+    },
+    solucion: { comandos: ['ls -l Puertas', 'sudo chown neo Puertas/p2.txt', 'sudo chgrp nave Puertas/p2.txt', 'chmod 751 Puertas/p2.txt', 'mv Puertas/p2.txt salida.txt'] },
   },
 };

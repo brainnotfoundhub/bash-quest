@@ -32,8 +32,8 @@ describe('avatares', () => {
       expect(z, nombre).toEqual([...z].sort((a, b) => a - b));
       expect(capas.find((c) => c.z === 0)?.letras, nombre).toBe(true);
       expect(capas.filter((c) => c.parte === 'boca'), nombre).toHaveLength(1);
-      // Morfeo y Cypher llevan gafas de sol: no tienen capa de ojos.
-      expect(capas.filter((c) => c.parte === 'ojos'), nombre).toHaveLength(['Morfeo', 'Cypher'].includes(nombre) ? 0 : 1);
+      // Morfeo, Cypher y Smith llevan gafas de sol: no tienen capa de ojos.
+      expect(capas.filter((c) => c.parte === 'ojos'), nombre).toHaveLength(['Morfeo', 'Cypher', 'Smith'].includes(nombre) ? 0 : 1);
     }
   });
   it('cada personaje de la historia tiene su avatar', () => {

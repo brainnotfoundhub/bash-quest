@@ -3,9 +3,13 @@ import { t02 } from './t02';
 import { t03 } from './t03';
 import { t04 } from './t04';
 import { t05 } from './t05';
+import { t06 } from './t06';
+import { t07 } from './t07';
+import { t08 } from './t08';
+import { t09 } from './t09';
 import type { Transparencias } from './tipos';
 
 export type { Bloque, Diapo, Pieza, Tarjeta, Transparencias } from './tipos';
 
 /** Una presentación por misión, en orden. */
-export const TRANSPARENCIAS: readonly Transparencias[] = [t01, t02, t03, t04, t05];
+export const TRANSPARENCIAS: readonly Transparencias[] = [t01, t02, t03, t04, t05, t06, t07, t08, t09];

@@ -494,7 +494,7 @@ const nano: Comando = async (c) => {
     guardar: (texto, otro) => {
       const nombre = otro ?? f;
       const r = c.vfs.escribir(c.resolver(nombre), texto);
-      return r.ok ? null : `Error al escribir ${nombre}: ${MENSAJE[r.error]}`;
+      return r.ok ? null : `Error al escribir «${nombre}»: ${MENSAJE[r.error]}`;
     },
   });
   return 0;

@@ -26,6 +26,19 @@ export type FsAssert =
       dueno?: string;
       grupo?: string;
     }
+  | {
+      usuario: string;
+      principal?: string;           // su grupo principal
+      grupos?: string[];            // está en todos estos (también vale el principal)
+      sinGrupos?: string[];
+      casa?: string;
+      shell?: string;
+      clave?: string;               // su contraseña, sin cifrar
+    }
+  | { noHayUsuario: string }
+  | { hayGrupo: string }
+  | { noHayGrupo: string }
+  | { proceso: string; vivo: boolean }   // expresión que cumple su orden (como sale en `ps -eF`)
   | { arbolIgual: string; esperado: SeedNode };
 
 export type Validator =

@@ -12,9 +12,9 @@ const capturas = { ...unas, ...otras };
 /** Las cuentas de aquel equipo. */
 const CUENTAS = {
   passwd: 'root:x:0:0:root:/root:/bin/bash\nmurci:x:1000:1000:murci:/home/murci:/bin/bash\nneo:x:1001:1001:,,,:/home/neo:/bin/bash\n',
-  group: 'root:x:0:\nsudo:x:27:neo\nshadow:x:42:\nusers:x:100:murci,neo\nmurci:x:1000:\nneo:x:1001:\n',
+  group: 'root:x:0:\nsudo:x:27:neo\nshadow:x:42:\nusers:x:100:murci\nmurci:x:1000:\nneo:x:1001:\n',
   shadow: `root:*:20461:0:99999:7:::\nmurci:!:20461:0:99999:7:::\nneo:${cifrar('conejo-blanco', 'LQp8rVrKHtJE5tFMjSh3h1')}:20461:0:99999:7:::\n`,
-  gshadow: 'root:*::\nsudo:*::neo\nshadow:*::\nusers:x::murci,neo\nmurci:!::\nneo:!::\n',
+  gshadow: 'root:*::\nsudo:*::neo\nshadow:*::\nusers:x::murci\nmurci:!::\nneo:!::\n',
   hostname: 'nave\n',
   hosts: '127.0.0.1 localhost\n127.0.1.1 nave\n',
 };
