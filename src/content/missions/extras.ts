@@ -234,4 +234,167 @@ export const EXTRAS: Record<string, ExtraDef> = {
     },
     solucion: { comandos: ['sudo su', 'echo 10.0.2.30 osiris >> /etc/hosts', 'exit', 'ping -c 2 osiris', 'netstat -a | grep tcp | grep ESCUCHAR > puertos.txt'] },
   },
+  m13: {
+    id: 'm13-extra',
+    titulo: 'El script que se mueve',
+    enunciado:
+      'Escribe `viaje.sh`, de manera que al usarlo **tu terminal** acabe dentro de un directorio nuevo, `Tren`, que crea el propio script.\n1. Tiene que llevar un comentario que diga cómo hay que usarlo.\n2. Úsalo y quédate dentro de `Tren`.\n3. El script no debe tener permiso de ejecución para nadie.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Primera línea y comentario', t: 'fs', asserts: [{ contenido: '/home/neo/Anden/viaje.sh', regex: r`^#! ?/bin/bash\s*\n[\s\S]*#\s*\S` }] },
+        { nombre: 'Tu terminal, en el tren', t: 'cwd', ruta: '/home/neo/Anden/Tren', ambito: 'ultimo' },
+        { nombre: 'Llevada por el script', t: 'ran', patron: r`viaje\.sh$`, en: '/home/neo/Anden/Tren' },
+        { nombre: 'Sin permiso de ejecución', t: 'fs', asserts: [{ permisos: '/home/neo/Anden/viaje.sh', modo: '664' }] },
+      ],
+    },
+    solucion: { comandos: ['nano viaje.sh', 'source viaje.sh'], ficheros: { '/home/neo/Anden/viaje.sh': texto('#!/bin/bash', '# Se usa con source, para que se mueva tu terminal', 'mkdir -p Tren', 'cd Tren') } },
+  },
+  m14: {
+    id: 'm14-extra',
+    titulo: 'Intercambio',
+    enunciado:
+      'Escribe `cambio.sh`. Recibe **dos ficheros** y les intercambia el contenido: lo del primero pasa al segundo, y al revés. Después dice cuántos parámetros ha recibido y cuáles, así:\n```\n2 ficheros: menu.txt tren.sh\n```\nNo puede quedar ningún fichero de más.',
+    validador: {
+      t: 'all',
+      items: [
+        {
+          nombre: 'Contenido intercambiado',
+          t: 'script',
+          ruta: '/home/neo/Traductor/cambio.sh',
+          casos: [{ args: ['uno.txt', 'dos.txt'], fsAdicional: { home: { neo: { Traductor: { 'uno.txt': 'A\n', 'dos.txt': 'B\n' } } } }, salidaEsperada: ['2 ficheros: uno.txt dos.txt'], modo: 'igual', efectosFs: [{ contenido: '/home/neo/Traductor/uno.txt', regex: r`^B\n$` }, { contenido: '/home/neo/Traductor/dos.txt', regex: r`^A\n$` }] }],
+        },
+        {
+          nombre: 'Sin ficheros de más',
+          t: 'script',
+          ruta: '/home/neo/Traductor/cambio.sh',
+          casos: [{ args: ['menu.txt', 'tren.sh', '; ls | cat'], salidaEsperada: ['2 ficheros: menu.txt tren.sh', 'cambio.sh', 'menu.txt', 'params.sh', 'tren.sh'], modo: 'igual' }],
+        },
+      ],
+    },
+    solucion: { comandos: ['nano cambio.sh'], ficheros: { '/home/neo/Traductor/cambio.sh': texto('#!/bin/bash', 'mv "$1" "$1.tmp"', 'mv "$2" "$1"', 'mv "$1.tmp" "$2"', 'echo "$# ficheros: $@"') } },
+  },
+  m15: {
+    id: 'm15-extra',
+    titulo: 'Segundos',
+    enunciado:
+      'Escribe `reloj.sh`. Recibe un número de **segundos** y dice las horas, los minutos y los segundos que son. Con 3725:\n```\n1:2:5\n```\nEsta vez, **solo** con `expr` y acentos graves: nada de dobles paréntesis ni corchetes.',
+    validador: {
+      t: 'all',
+      items: [
+        {
+          nombre: 'La hora sale bien',
+          t: 'script',
+          ruta: '/home/neo/Enfermeria/reloj.sh',
+          casos: [
+            { args: ['3725'], salidaEsperada: ['1:2:5'], modo: 'igual' },
+            { args: ['59'], salidaEsperada: ['0:0:59'], modo: 'igual' },
+            { args: ['7200'], salidaEsperada: ['2:0:0'], modo: 'igual' },
+          ],
+        },
+        { nombre: 'Solo con expr', t: 'fs', asserts: [{ contenido: '/home/neo/Enfermeria/reloj.sh', contiene: 'expr' }, { contenido: '/home/neo/Enfermeria/reloj.sh', noContiene: '((' }, { contenido: '/home/neo/Enfermeria/reloj.sh', noContiene: '$[' }] },
+      ],
+    },
+    solucion: { comandos: ['nano reloj.sh'], ficheros: { '/home/neo/Enfermeria/reloj.sh': texto('#!/bin/bash', 'h=`expr $1 / 3600`', 'resto=`expr $1 % 3600`', 'm=`expr $resto / 60`', 's=`expr $resto % 60`', 'echo "$h:$m:$s"') } },
+  },
+  m16: {
+    id: 'm16-extra',
+    titulo: 'El más nuevo',
+    enunciado:
+      'Escribe `comparar.sh`. Recibe dos ficheros:\n- Si no son **dos** parámetros, dice `Faltan datos` y termina con el código **2**.\n- Si alguno no existe, dice `No existe` y su nombre, y termina con el código **1**.\n- Si los dos existen, dice cuál es el **más nuevo**: `El más nuevo es` y su nombre.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Dos parámetros o código 2', t: 'script', ruta: '/home/neo/Puertas/comparar.sh', casos: [{ args: ['llave.txt', '; echo $?'], salidaEsperada: ['Faltan datos', '2'], modo: 'igual' }] },
+        { nombre: 'Los dos existen o código 1', t: 'script', ruta: '/home/neo/Puertas/comparar.sh', casos: [{ args: ['llave.txt', 'nada', '; echo $?'], salidaEsperada: ['No existe nada', '1'], modo: 'igual' }, { args: ['nada', 'llave.txt', '; echo $?'], salidaEsperada: ['No existe nada', '1'], modo: 'igual' }] },
+        {
+          nombre: 'El más nuevo de los dos',
+          t: 'script',
+          ruta: '/home/neo/Puertas/comparar.sh',
+          casos: [['viejo.txt', 'joven.txt'], ['joven.txt', 'viejo.txt']].map((args) => ({
+            args,
+            fsAdicional: { home: { neo: { Puertas: { 'viejo.txt': { contenido: 'v', mtime: '01/02/2026 10:00' }, 'joven.txt': { contenido: 'j', mtime: '03/02/2026 10:00' } } } } },
+            salidaEsperada: ['El más nuevo es joven.txt'],
+            modo: 'igual' as const,
+          })),
+        },
+      ],
+    },
+    solucion: {
+      comandos: ['nano comparar.sh'],
+      ficheros: {
+        '/home/neo/Puertas/comparar.sh': texto('#!/bin/bash', 'if [ $# -ne 2 ]', 'then', '  echo "Faltan datos"', '  exit 2', 'elif [ ! -e "$1" ]', 'then', '  echo "No existe $1"', '  exit 1', 'elif [ ! -e "$2" ]', 'then', '  echo "No existe $2"', '  exit 1', 'elif [ "$1" -nt "$2" ]', 'then', '  echo "El más nuevo es $1"', 'else', '  echo "El más nuevo es $2"', 'fi'),
+      },
+    },
+  },
+  m17: {
+    id: 'm17-extra',
+    titulo: 'La pirámide',
+    enunciado: 'Escribe `piramide.sh`. Recibe un número y dibuja una pirámide de ese alto. Con 4:\n```\n1\n1 2\n1 2 3\n1 2 3 4\n```\nSin espacios al final de las líneas… o con ellos: eso no se mira.',
+    validador: {
+      t: 'script',
+      ruta: '/home/neo/Bucles/piramide.sh',
+      casos: [
+        { args: ['4'], salidaEsperada: ['1', '1 2', '1 2 3', '1 2 3 4'], modo: 'igual' },
+        { args: ['2'], salidaEsperada: ['1', '1 2'], modo: 'igual' },
+      ],
+    },
+    solucion: { comandos: ['nano piramide.sh'], ficheros: { '/home/neo/Bucles/piramide.sh': texto('#!/bin/bash', 'linea=""', 'for ((i=1;i<=$1;i++))', 'do', '  linea="$linea$i "', '  echo "$linea"', 'done') } },
+  },
+  m18: {
+    id: 'm18-extra',
+    titulo: 'Alta en Zion',
+    enunciado:
+      'El encargo de verdad de un administrador. Escribe `altas.sh`, un menú que vuelve hasta que se elige 0:\n- **1**: pregunta un nombre y lo da de alta con `useradd` y su carpeta en `/home`. Si ya existe en `/etc/passwd`, dice `Ya existe`; si no, `Alta de` y el nombre.\n- **2**: pregunta un nombre y dice `Sí` o `No`, según esté o no en `/etc/passwd`.\n- **0**: termina.\n\nCon una función para cada opción. Se va a usar con `sudo bash altas.sh`.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Al menos dos funciones', t: 'fs', asserts: [{ contenido: '/home/neo/Consola/altas.sh', regex: r`(?:(?:function\s+\w+|\n\s*\w+\s*\(\))[\s\S]*?){2}` }] },
+        {
+          nombre: 'Altas de verdad',
+          t: 'script',
+          ruta: '/home/neo/Consola/altas.sh',
+          casos: [{ args: ['< /dev/null ; sudo bash altas.sh'], stdin: ['0', '1', 'kid', '2', 'kid', '0'], salidaEsperada: ['Alta de kid', 'Sí'], modo: 'contiene', efectosFs: [{ usuario: 'kid', casa: '/home/kid' }] }],
+        },
+        { nombre: 'Sin repetir a nadie', t: 'script', ruta: '/home/neo/Consola/altas.sh', casos: [{ stdin: ['1', 'neo', '2', 'nadie9', '0'], salidaEsperada: ['Ya existe', 'No'], modo: 'contiene', noContiene: ['Alta de'] }] },
+      ],
+    },
+    solucion: {
+      comandos: ['nano altas.sh'],
+      ficheros: {
+        '/home/neo/Consola/altas.sh': texto(
+          '#!/bin/bash',
+          'function alta {',
+          '  read -p "Nombre: " n',
+          '  if [ -n "`grep "^$n:" /etc/passwd`" ]',
+          '  then',
+          '    echo "Ya existe"',
+          '  else',
+          '    useradd -d "/home/$n" -s /bin/bash "$n"',
+          '    echo "Alta de $n"',
+          '  fi',
+          '}',
+          'function buscar {',
+          '  read -p "Nombre: " n',
+          '  if [ -n "`grep "^$n:" /etc/passwd`" ]',
+          '  then',
+          '    echo "Sí"',
+          '  else',
+          '    echo "No"',
+          '  fi',
+          '}',
+          'opcion=""',
+          'while [ "$opcion" != "0" ]',
+          'do',
+          '  echo "1 Alta  2 Buscar  0 Salir"',
+          '  read opcion',
+          '  case $opcion in',
+          '  1) alta ;;',
+          '  2) buscar ;;',
+          '  esac',
+          'done',
+        ),
+      },
+    },
+  },
 };

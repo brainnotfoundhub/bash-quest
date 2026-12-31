@@ -108,6 +108,8 @@ export class Shell {
   private pila: Estado[];
   private pid = 3650;
   private lineas = 0;
+  /** Cuántas `$(…)` se han hecho. */
+  private sustituciones = 0;
   private readonly espera: (ms: number) => Promise<void>;
   private readonly maximo: number;
 
@@ -492,6 +494,7 @@ export class Shell {
         return x?.lista ? x.lista.filter((y) => y !== undefined) : x ? [x.valor] : [];
       },
       sustituir: async (orden) => {
+        this.sustituciones++;
         const sale: string[] = [];
         const suyo = est.copia();
         if (suyo.traza) suyo.traza += '+';
@@ -596,9 +599,10 @@ export class Shell {
     const con = orden.redirecciones.length ? await this.redirigir(orden.redirecciones, est, fl, e) : fl;
     if (!con) return 1;
     if (!palabras.length) {
-      est.codigo = 0;
+      // Vale 0, salvo que se haya guardado la salida de una orden: entonces vale lo que valió ella.
+      const antes = this.sustituciones;
       await this.asignar(orden, est, con, e);
-      return est.codigo;
+      return this.sustituciones === antes ? 0 : est.codigo;
     }
     // `x=1 orden`: la variable solo vale para esa orden.
     let previas: [string, ReturnType<typeof est.vars.get>][] = [];

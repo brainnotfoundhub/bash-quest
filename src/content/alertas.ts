@@ -3,6 +3,7 @@
 // las misiones que ya tenga abiertas. El enunciado dice qué se pide, nunca cómo hacerlo.
 
 import type { IdPersonaje } from '../ui/nave/historia';
+import { texto } from './missions/sistema';
 import { type ExtraDef, r } from './missions/types';
 
 export interface AlertaDef extends ExtraDef {
@@ -214,5 +215,110 @@ export const ALERTAS: readonly AlertaDef[] = [
     setup: { run: { 'red-caida': '' } },
     validador: { t: 'fs', asserts: [{ contenido: '/home/neo/Antena/zion.txt', regex: r`2 packets transmitted, 2 received` }] },
     solucion: { comandos: ['sudo ifconfig enp0s3 up', 'ping -c 2 zion > zion.txt'] },
+  },
+  {
+    id: 'alerta-13',
+    mision: 'm13',
+    minutos: 5,
+    quien: 'trinity',
+    titulo: 'Señal de socorro',
+    aviso: 'La niña se apaga. Necesita un programa que diga algo, lo que sea, y lo necesita ahora.',
+    practica: 'Escribir un script, darle permiso y ejecutarlo',
+    enunciado: 'Escribe `sos.sh`, que diga `Seguimos aquí` y después el **directorio** en el que estás. Dale permiso y ejecútalo con `./`.',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Primera línea: #!/bin/bash', t: 'fs', asserts: [{ contenido: '/home/neo/Anden/sos.sh', regex: r`^#! ?/bin/bash\s*\n` }] },
+        { nombre: 'Ejecutado con ./', t: 'ran', patron: r`^\./sos\.sh$`, salida: r`^Seguimos aquí\n/home/neo/Anden$` },
+      ],
+    },
+    solucion: { comandos: ['nano sos.sh', 'chmod +x sos.sh', './sos.sh'], ficheros: { '/home/neo/Anden/sos.sh': texto('#!/bin/bash', 'echo "Seguimos aquí"', 'pwd') } },
+  },
+  {
+    id: 'alerta-14',
+    mision: 'm14',
+    minutos: 5,
+    quien: 'cypher',
+    titulo: 'Contraseña y nombre',
+    aviso: 'Hay alguien en la puerta y no pienso preguntarle yo. Que lo haga la máquina.',
+    practica: 'Preguntar un dato y usar un parámetro',
+    enunciado: 'Escribe `puerta.sh`. Recibe un **nombre de sala** como parámetro, pregunta el nombre de la persona y dice, por ejemplo, `Mouse entra en Cocina`.',
+    validador: {
+      t: 'script',
+      ruta: '/home/neo/Traductor/puerta.sh',
+      casos: [
+        { args: ['Cocina'], stdin: ['Mouse'], salidaEsperada: ['Mouse entra en Cocina'], modo: 'contiene' },
+        { args: ['Puente'], stdin: ['Switch'], salidaEsperada: ['Switch entra en Puente'], modo: 'contiene' },
+      ],
+    },
+    solucion: { comandos: ['nano puerta.sh'], ficheros: { '/home/neo/Traductor/puerta.sh': texto('#!/bin/bash', 'read -p "Nombre: " n', 'echo "$n entra en $1"') } },
+  },
+  {
+    id: 'alerta-15',
+    mision: 'm15',
+    minutos: 5,
+    quien: 'tanque',
+    titulo: 'Aire para todos',
+    aviso: 'Se ha roto el generador. Hay que repartir el aire que queda y no me salen las cuentas.',
+    practica: 'Hacer cuentas en un script',
+    enunciado: 'Escribe `aire.sh`. Recibe las **horas** de aire que quedan y los **tripulantes**, y dice cuántos minutos tocan a cada uno. Con 6 horas y 8 personas: `45 minutos`.',
+    validador: {
+      t: 'script',
+      ruta: '/home/neo/Enfermeria/aire.sh',
+      casos: [
+        { args: ['6', '8'], salidaEsperada: ['45 minutos'], modo: 'igual' },
+        { args: ['2', '4'], salidaEsperada: ['30 minutos'], modo: 'igual' },
+      ],
+    },
+    solucion: { comandos: ['nano aire.sh'], ficheros: { '/home/neo/Enfermeria/aire.sh': texto('#!/bin/bash', 'echo "$(($1 * 60 / $2)) minutos"') } },
+  },
+  {
+    id: 'alerta-16',
+    mision: 'm16',
+    minutos: 5,
+    quien: 'arquitecto',
+    titulo: 'Control de acceso',
+    aviso: 'Smith está en la entrada. Alguien debería comprobar quién pasa. Alguien que no sea yo.',
+    practica: 'Decidir con if y else',
+    enunciado: 'Escribe `acceso.sh`. Recibe un nombre: si es `Smith`, dice `Denegado`; con cualquier otro, dice `Pase`.',
+    validador: {
+      t: 'script',
+      ruta: '/home/neo/Puertas/acceso.sh',
+      casos: [
+        { args: ['Smith'], salidaEsperada: ['Denegado'], modo: 'igual' },
+        { args: ['Sati'], salidaEsperada: ['Pase'], modo: 'igual' },
+      ],
+    },
+    solucion: { comandos: ['nano acceso.sh'], ficheros: { '/home/neo/Puertas/acceso.sh': texto('#!/bin/bash', 'if [ "$1" = "Smith" ]', 'then', '  echo "Denegado"', 'else', '  echo "Pase"', 'fi') } },
+  },
+  {
+    id: 'alerta-17',
+    mision: 'm17',
+    minutos: 5,
+    quien: 'smith',
+    titulo: 'Somos legión',
+    aviso: 'Uno detrás de otro, señor Anderson. No va a poder cerrar tantas puertas a mano.',
+    practica: 'Repetir con un bucle',
+    enunciado: 'Escribe `puertas.sh`, que cree **veinte** directorios: `Puerta1`, `Puerta2`… hasta `Puerta20`. Ejecútalo.',
+    validador: { t: 'fs', asserts: [{ esCarpeta: '/home/neo/Bucles/Puerta1' }, { esCarpeta: '/home/neo/Bucles/Puerta13' }, { esCarpeta: '/home/neo/Bucles/Puerta20' }, { noExiste: '/home/neo/Bucles/Puerta21' }, { contenido: '/home/neo/Bucles/puertas.sh', regex: r`\b(for|while)\b` }] },
+    solucion: { comandos: ['nano puertas.sh', 'bash puertas.sh'], ficheros: { '/home/neo/Bucles/puertas.sh': texto('#!/bin/bash', 'for i in `seq 1 20`', 'do', '  mkdir Puerta$i', 'done') } },
+  },
+  {
+    id: 'alerta-18',
+    mision: 'm18',
+    minutos: 6,
+    quien: 'sati',
+    titulo: 'La última puerta',
+    aviso: 'No puedo aguantarla más. Dame una función y la cierro yo.',
+    practica: 'Escribir una función y llamarla con datos',
+    enunciado: 'Escribe `cerrar.sh` con una función `cierra` que diga `Puerta` y el nombre que le den y `cerrada`. Llámala para `Norte`, `Sur` y `Mobil`:\n```\nPuerta Norte cerrada\nPuerta Sur cerrada\nPuerta Mobil cerrada\n```',
+    validador: {
+      t: 'all',
+      items: [
+        { nombre: 'Función cierra', t: 'fs', asserts: [{ contenido: '/home/neo/Consola/cerrar.sh', regex: r`(function\s+cierra|cierra\s*\(\))[^}]*\$` }] },
+        { nombre: 'Tres puertas cerradas', t: 'script', ruta: '/home/neo/Consola/cerrar.sh', casos: [{ salidaEsperada: ['Puerta Norte cerrada', 'Puerta Sur cerrada', 'Puerta Mobil cerrada'], modo: 'igual' }] },
+      ],
+    },
+    solucion: { comandos: ['nano cerrar.sh'], ficheros: { '/home/neo/Consola/cerrar.sh': texto('#!/bin/bash', 'function cierra {', '  echo "Puerta $1 cerrada"', '}', 'cierra Norte', 'cierra Sur', 'cierra Mobil') } },
   },
 ];
