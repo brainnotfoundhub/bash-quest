@@ -99,6 +99,12 @@ const mirar = (vfs: Vfs, cwd: RutaAbs, texto: string) => mirarDesde({ vfs, resol
 const NOMBRES: Partial<Record<Nodo['t'], string>> = { si: 'if', para: 'for', contar: 'for', mientras: 'while', caso: 'case', funcion: 'function' };
 const SENAL: Record<string, string> = { hecho: 'Hecho', terminado: 'Terminado', matado: 'Terminado (killed)' };
 
+/** Devuelve a una variable el valor que tenía, o la quita si no existía. */
+function reponer<T>(vars: Map<string, T>, nombre: string, valor: T | undefined): void {
+  if (valor) vars.set(nombre, valor);
+  else vars.delete(nombre);
+}
+
 export class Shell {
   readonly vfs: Vfs;
   readonly reloj: Reloj;
@@ -614,7 +620,7 @@ export class Shell {
     if (est.traza) con.error(`${est.traza} ${palabras.map(citada).join(' ')}\n`);
     est.codigo = anterior;
     const codigo = await this.lanzar(palabras, est, con, e);
-    for (const [n, v] of previas) v ? est.vars.set(n, v) : est.vars.delete(n);
+    for (const [n, v] of previas) reponer(est.vars, n, v);
     est.ultimaPalabra = palabras[palabras.length - 1];
     this.vfs.quien = est.quien;
     if (!e.fondo && e.o.interrupcion?.pendiente) throw new Interrumpido();
@@ -795,7 +801,7 @@ export class Shell {
       if (x instanceof Salto && x.t === 'return') return x.n & 255;
       throw x;
     } finally {
-      for (const [n, v] of est.locales.pop() ?? []) v ? est.vars.set(n, v) : est.vars.delete(n);
+      for (const [n, v] of est.locales.pop() ?? []) reponer(est.vars, n, v);
       est.args = antes;
       est.bucles = bucles;
     }

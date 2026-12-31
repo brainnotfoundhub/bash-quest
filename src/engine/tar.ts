@@ -27,7 +27,7 @@ export function desempaquetar(t: string): { piezas: Pieza[]; gz: boolean } | nul
   const marca = [MARCA, MARCA_GZ].find((m) => t.startsWith(m));
   if (!marca) return null;
   try {
-    return { piezas: JSON.parse(t.slice(marca.length).replace(/\u0000+$/, '')) as Pieza[], gz: marca === MARCA_GZ };
+    return { piezas: JSON.parse(t.slice(marca.length).split('\0', 1)[0]) as Pieza[], gz: marca === MARCA_GZ };
   } catch {
     return null;
   }

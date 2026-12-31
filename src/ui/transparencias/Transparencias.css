@@ -84,7 +84,7 @@
   color: var(--texto-suave);
 }
 
-/* Colores fijos de la sintaxis, iguales en las 13 misiones. */
+/* Colores fijos de la sintaxis, iguales en todas las misiones. */
 .diapositiva .tono-orden {
   color: var(--acento-vivo);
 }

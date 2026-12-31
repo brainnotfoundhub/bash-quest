@@ -8,12 +8,10 @@ Web (cuando se active GitHub Pages): https://brainnotfoundhub.github.io/bash-que
 
 ## Estado
 
-**Misiones 1 a 5 jugables**, de las 18 previstas. Están el motor de la terminal, los tutoriales, retos, extras, alertas, chuleta, transparencias e historia de esas cinco. Falta:
+**Las 18 misiones y La Prueba, jugables**: motor de la terminal, tutoriales, retos, extras, alertas, chuleta, transparencias, historia y mapa. Falta:
 
-- **Misiones 6 a 18 y La Prueba**: usuarios, permisos, equipo y programas, `nano` y scripts, con las órdenes del motor que necesitan.
-- **Rangos**: son provisionales.
-- **Mapa** (`src/ui/nave/redMetro.ts`): tiene 14 estaciones dibujadas y harán falta 19.
-- **Editor**: `EditorTexto` es provisional. Lo sustituirá una imitación de `nano`.
+- **Firebase**: crear el proyecto nuevo y poner sus variables.
+- **Repasar con alumnos** la duración de las misiones (`src/content/missions/`) y la dificultad de La Prueba (`src/content/prueba.ts`).
 
 Sin las variables de Firebase, la web funciona en **modo local** (sin cuentas, progreso en el navegador). Para poner en marcha Firebase: [docs/guia_firebase.md](docs/guia_firebase.md).
 

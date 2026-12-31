@@ -479,8 +479,22 @@ export const LINEA_LOCALIZADO: Linea = {
   texto: '¡Te han localizado! Te he sacado a tiempo. Este reto empieza de nuevo y ya no hay rastro de ti. Los retos superados siguen siendo tuyos.',
 };
 
-/** Morfeo antes de La Prueba. */
-export const LINEA_PRUEBA: Linea = {
-  quien: 'morfeo',
-  texto: 'Ha llegado la hora. Ahí dentro nadie puede ayudarte: solo tú y la consola.',
+/** La Prueba final: la auditoría de Smith. */
+export const ESCENA_PRUEBA: { inicio: Linea[]; fin: Linea[]; nivelMaximo: Linea[] } = {
+  inicio: [
+    { quien: 'smith', rotulo: 'LLAMADA ENTRANTE. ORIGEN: MATRIX', texto: 'Señor Anderson. Queda convocado a una auditoría. Veinticinco preguntas, cinco niveles y ninguna silla cómoda.' },
+    { quien: 'tanque', texto: 'Neo, ahí dentro se corta la línea. No podré darte pistas.' },
+    { quien: 'mouse', texto: '¿Ni una?' },
+    { quien: 'trinity', texto: 'No las necesita.' },
+    { quien: 'morfeo', texto: 'Yo solo podía enseñarte la puerta. Los permisos ya los tienes.' },
+  ],
+  fin: [
+    { quien: 'tanque', texto: 'Línea recuperada. Estás de vuelta.' },
+    { quien: 'sati', texto: 'Has tardado un rato. Pero has vuelto.' },
+  ],
+  nivelMaximo: [
+    { quien: 'smith', texto: 'Imposible. ¿Por qué, señor Anderson? ¿Por qué insiste?' },
+    { quien: 'trinity', texto: 'Porque sabe leer los mensajes de error.' },
+    { quien: 'arquitecto', texto: 'Usuario 1001. He decidido aprenderme su nombre. No se acostumbre.' },
+  ],
 };

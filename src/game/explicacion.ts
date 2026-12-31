@@ -27,6 +27,21 @@ const DE_WINDOWS: Record<string, [orden: string, mision: number]> = {
   del: ['rm', 4],
   erase: ['rm', 4],
   findstr: ['grep', 5],
+  where: ['find', 5],
+  runas: ['sudo', 6],
+  icacls: ['chmod', 8],
+  attrib: ['chmod', 8],
+  takeown: ['chown', 9],
+  tasklist: ['ps', 10],
+  taskkill: ['kill', 10],
+  ver: ['uname', 11],
+  systeminfo: ['uname -a', 11],
+  chkdsk: ['df', 11],
+  winget: ['apt-get', 11],
+  ipconfig: ['ip address', 12],
+  tracert: ['traceroute', 12],
+  notepad: ['nano', 13],
+  edit: ['nano', 13],
 };
 
 /** Primera palabra que no es una orden: la que ha buscado bash. */

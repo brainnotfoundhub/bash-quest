@@ -13,7 +13,7 @@ export interface Rango {
   como: string;
 }
 
-/** Repartidos entre las 18 misiones previstas. Provisional hasta que estén los bloques. */
+/** Repartidos entre las 18 misiones: uno cada tres o cuatro. */
 export const RANGOS: readonly Rango[] = [
   { id: 'novato', nombre: 'Novato', mision: 0, como: 'Rango de inicio.' },
   { id: 'despierto', nombre: 'Despierto', mision: 3, como: 'Completa la misión 3.' },
