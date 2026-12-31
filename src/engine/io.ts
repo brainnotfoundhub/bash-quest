@@ -6,11 +6,15 @@ export type Flujo = 'stdout' | 'stderr' | 'aula';
 
 /** Destino final de lo que se ve en pantalla. El texto usa `\n` como salto de línea. */
 export interface Salida {
-  escribir(texto: string, flujo: Flujo): void;
+  /**
+   * `pintado`: lo que se manda a la pantalla si no es igual que `texto` (colores, avisos del paginador que
+   * luego se borran). `texto` es lo que cuenta para validar el reto.
+   */
+  escribir(texto: string, flujo: Flujo, pintado?: string): void;
   limpiar(): void;
 }
 
-/** Teclado del alumno, para las órdenes que preguntan. */
+/** Teclado del alumno, para las órdenes que preguntan. `null`: Ctrl+C o, si no hay interrupción, Ctrl+D. */
 export interface Entrada {
   leerLinea(): Promise<string | null>;
   leerTecla(): Promise<string | null>;

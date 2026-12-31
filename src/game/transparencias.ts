@@ -64,7 +64,7 @@ export const tituloDe = (v: Vista, p: Presentacion): string =>
 
 export type LineaConsola = { paso: number } & ({ prompt: string; orden: string } | { salida: string });
 
-/** `$ ` a secas, o un prompt completo como `alumno@aula:~$ `. */
+/** `$ ` a secas, o un prompt completo como `neo@nave:~$ `. */
 const PROMPT = /^(\$ |[\w.-]+@[\w.-]+:[^$#]*[$#] )(.*)$/;
 
 /** La respuesta de una orden sale con un clic, junto con la orden siguiente. */

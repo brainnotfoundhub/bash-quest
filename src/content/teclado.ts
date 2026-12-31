@@ -10,6 +10,9 @@ export const TECLAS: [string, string][] = [
   ['$', 'Mayús + 4'],
   ['&', 'Mayús + 6'],
   ['*', 'Mayús + +'],
+  ['~', 'AltGr + 4 y después Espacio'],
+  [';', 'Mayús + ,'],
+  ['@', 'AltGr + 2'],
   ['\\', 'AltGr + º'],
   ['^C', 'Ctrl + C'],
 ];

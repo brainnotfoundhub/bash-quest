@@ -36,10 +36,10 @@ describe('avanzar y retroceder', () => {
 
 describe('consolas', () => {
   it('distingue lo que se teclea de lo que responde el sistema', () => {
-    expect(lineasConsola(['$ uno', 'sale', 'alumno@aula:~/a b$ dos', '# comentario'])).toEqual([
+    expect(lineasConsola(['$ uno', 'sale', 'neo@nave:~/a b$ dos', '# comentario'])).toEqual([
       { paso: 0, prompt: '$ ', orden: 'uno' },
       { paso: 1, salida: 'sale' },
-      { paso: 1, prompt: 'alumno@aula:~/a b$ ', orden: 'dos' },
+      { paso: 1, prompt: 'neo@nave:~/a b$ ', orden: 'dos' },
       { paso: 2, salida: '# comentario' },
     ]);
   });

@@ -1,7 +1,12 @@
+import { m01 } from './m01';
+import { m02 } from './m02';
+import { m03 } from './m03';
+import { m04 } from './m04';
+import { m05 } from './m05';
 import type { MissionDef } from './types';
 
-/** Las misiones, en orden. Vacío hasta que se escriba la primera. */
-export const MISIONES: MissionDef[] = [];
+/** Las misiones escritas, en orden. */
+export const MISIONES: MissionDef[] = [m01, m02, m03, m04, m05];
 
 export const NUM_MISIONES = MISIONES.length;
 

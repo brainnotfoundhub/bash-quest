@@ -174,6 +174,10 @@ function Mision({ m }: { m: MissionDef }) {
     if (f.t === 'tutorial' && f.paso < m.tutorial.length) {
       inicioPasos.current[f.paso] = instantanea(nuevo ?? shellRef.current);
     }
+    // La interrupción de la tripulación, al pasar al reto de la mitad.
+    const antes = faseRef.current;
+    const h = HISTORIA[m.numero];
+    if (f.t === 'reto' && antes.t === 'reto' && f.i === antes.i + 1 && f.i === Math.floor(m.retos.length / 2) && h) setEscena({ lineas: h.interrupcion, i: 0 });
     setFase(f);
   };
 
@@ -795,6 +799,12 @@ function Resultado({
       <p>
         <strong>{xpMision(pm)} XP</strong> en esta misión.
       </p>
+      {HISTORIA[m.numero] && (
+        <div>
+          <p className="tutor__etiqueta">Pista del expediente</p>
+          <p>{HISTORIA[m.numero].pista}</p>
+        </div>
+      )}
       {subida && (
         <div className="resultado__rango resultado__rango--animado">
           <Insignia rango={subida} tamano={56} />

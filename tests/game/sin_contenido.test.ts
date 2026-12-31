@@ -10,8 +10,8 @@ describe('sin contenido', () => {
     expect(siguienteTarea([])).toBeNull();
     expect(completarTarea(nuevoIntento('x', 0), 'nada')).toMatchObject({ nota: 0, nivelAlcanzado: 0 });
   });
-  it('sin transparencias no falla', () => {
-    expect(presentacionDe(1)).toBeNull();
-    expect(ajustar({ mision: 7, diapo: 3, paso: 1 })).toEqual({ mision: 1, diapo: 0, paso: 0 });
+  it('una misión sin transparencias no falla', () => {
+    expect(presentacionDe(99)).toBeNull();
+    expect(ajustar({ mision: 99, diapo: 0, paso: 0 })).toEqual({ mision: 1, diapo: 0, paso: 0 });
   });
 });

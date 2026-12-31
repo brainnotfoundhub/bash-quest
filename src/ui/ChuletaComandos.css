@@ -177,6 +177,7 @@
 }
 
 .ficha-orden__ejemplos code {
+  white-space: pre-wrap;
   justify-self: start;
 }
 

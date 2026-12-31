@@ -53,10 +53,10 @@ export interface Linea {
 }
 
 export const LINEAS: Linea[] = [
-  { nombre: 'La consola', desde: 1, hasta: 4, color: '#2ee66b' },
-  { nombre: 'Los ficheros', desde: 5, hasta: 8, color: '#35e0cf' },
-  { nombre: 'Los scripts', desde: 9, hasta: 12, color: '#c2f24a' },
-  { nombre: 'La red', desde: 13, hasta: 14, color: '#ff7b74' },
+  { nombre: 'La terminal', desde: 1, hasta: 5, color: '#2ee66b' },
+  { nombre: 'Las puertas', desde: 6, hasta: 9, color: '#35e0cf' },
+  { nombre: 'El equipo', desde: 10, hasta: 12, color: '#c2f24a' },
+  { nombre: 'Los scripts', desde: 13, hasta: 14, color: '#ff7b74' },
 ];
 
 export const lineaDe = (n: number): Linea => LINEAS.find((l) => n >= l.desde && n <= l.hasta) ?? LINEAS[LINEAS.length - 1];

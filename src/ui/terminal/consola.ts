@@ -1,5 +1,5 @@
 // Une xterm.js con el motor: edición de línea, historial, Ctrl+C, lecturas del teclado que piden las
-// órdenes y la salida en pantalla. Tab todavía no hace nada: el autocompletado de bash llega con el motor.
+// órdenes, la salida en pantalla y el autocompletado con Tab.
 
 import type { Terminal } from '@xterm/xterm';
 import {
@@ -52,6 +52,8 @@ export class Consola {
   private resolverLectura: ((v: string | null) => void) | null = null;
   private interrupcion = new Interrupcion();
   private col = 0;
+  /** La tecla anterior fue Tab: la segunda seguida enseña las posibilidades. */
+  private tabAntes = false;
   /** Cambia con cada escenario nuevo: las órdenes de un escenario anterior ya no pintan. */
   private generacion = 0;
 
@@ -129,9 +131,17 @@ export class Consola {
       return;
     }
     const enComando = this.modo === 'comando';
+    const segundoTab = this.tabAntes;
+    this.tabAntes = t === '\t';
     switch (t) {
       case '\r':
         return enComando ? this.enter() : this.finLinea();
+      case '\t':
+        return enComando ? this.tab(segundoTab) : this.escribirCrudo(this.ed.insertar(t));
+      case '\x04':
+        // Ctrl+D en una línea vacía: «no hay más que leer». En el prompt no se usa, para no salir sin querer.
+        if (!enComando && this.ed.texto === '') this.terminarLectura(null);
+        return;
       case '\x7f':
       case '\b':
         return this.escribirCrudo(this.ed.borrarAtras());
@@ -166,6 +176,23 @@ export class Consola {
     this.escribirCrudo(this.ed.insertar(t));
   }
 
+  private tab(segundo: boolean): void {
+    const { anadir, opciones } = this.shell.completar(this.ed.texto.slice(0, this.ed.cursor));
+    if (anadir) return this.escribirCrudo(this.ed.insertar(anadir));
+    if (!segundo || opciones.length < 2) return;
+    const { texto, cursor } = this.ed;
+    const ancho = Math.max(...opciones.map((o) => o.length)) + 2;
+    const columnas = Math.max(1, Math.floor(this.term.cols / ancho));
+    const filas = Math.ceil(opciones.length / columnas);
+    const lista = Array.from({ length: filas }, (_, f) => opciones.filter((_o, i) => i % filas === f).map((o) => o.padEnd(ancho)).join('')).join('\r\n');
+    this.escribirCrudo(`${this.ed.alFinal()}\r\n${lista}\r\n`);
+    this.col = 0;
+    this.escribir(this.shell.textoPrompt(), 'stdout');
+    this.ed = new EditorLinea(this.term.cols, this.col);
+    this.escribirCrudo(this.ed.poner(texto));
+    while (this.ed.cursor > cursor) this.escribirCrudo(this.ed.izquierda());
+  }
+
   private enter(): void {
     const linea = this.ed.texto;
     this.escribirCrudo(this.ed.alFinal() + '\r\n');
@@ -196,10 +223,10 @@ export class Consola {
     const generacion = this.generacion;
     let texto = '';
     const salida: Salida = {
-      escribir: (t, flujo) => {
+      escribir: (t, flujo, pintado) => {
         if (generacion !== this.generacion) return;
         texto += t;
-        this.escribir(t, flujo);
+        this.escribir(t, flujo, pintado);
       },
       limpiar: () => {
         if (generacion === this.generacion) this.limpiar();
@@ -213,14 +240,14 @@ export class Consola {
         interrupcion: this.interrupcion,
         editor: this.opciones.editor,
         altoTerminal: this.term.rows,
+        anchoTerminal: this.term.cols,
       });
     } catch (e) {
       console.error(e);
       salida.escribir('[Aula] Error interno del simulador. Avisa al profesor.\n', 'aula');
-      resultado = { codigos: [], limpiar: false, salir: false, hechos: [] };
+      resultado = { codigos: [], salir: false, hechos: [] };
     }
     if (generacion !== this.generacion) return;
-    if (resultado.limpiar) this.limpiar();
     // Cerrar el terminal desde un script no saca al alumno de la misión: solo acaba el script.
     const desdeScript = resultado.hechos.some((h) => h.t === 'script');
     await this.opciones.alEjecutar?.({ linea, resultado, salida: texto });
@@ -269,10 +296,12 @@ export class Consola {
   }
 
   /** Texto del motor (`\n`) a la pantalla. Los avisos [Aula] van en otro color (GDD 6.5). */
-  private escribir(t: string, flujo: Flujo): void {
-    const fin = t.lastIndexOf('\n');
-    this.col = fin >= 0 ? (t.length - fin - 1) % this.term.cols : (this.col + t.length) % this.term.cols;
-    const crudo = t.replace(/\n/g, '\r\n');
+  private escribir(t: string, flujo: Flujo, pintado = t): void {
+    if (t) {
+      const fin = t.lastIndexOf('\n');
+      this.col = fin >= 0 ? (t.length - fin - 1) % this.term.cols : (this.col + t.length) % this.term.cols;
+    }
+    const crudo = pintado.replace(/\n/g, '\r\n');
     this.term.write(flujo === 'aula' ? AMARILLO + crudo + NORMAL : crudo);
   }
 

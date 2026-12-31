@@ -21,7 +21,7 @@ describe('logros de una orden', () => {
   });
 
   it('Escritor: script propio y sin errores', () => {
-    const script: HechoLinea[] = [{ t: 'script', ruta: '/home/alumno/mio.sh' }];
+    const script: HechoLinea[] = [{ t: 'script', ruta: '/home/neo/mio.sh' }];
     expect(logrosDeOrden(orden(script), propio)).toContain('escritor');
     expect(logrosDeOrden(orden(script, ['FUERA_DE_AULA']), propio)).not.toContain('escritor');
     expect(logrosDeOrden(orden(script), { scriptPropio: () => false })).not.toContain('escritor');

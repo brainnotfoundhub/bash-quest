@@ -59,7 +59,7 @@ function scriptsDe(vfs: Vfs): { ruta: RutaAbs; contenido: string }[] {
 }
 
 /**
- * Foto del estado de un shell (ficheros, carpeta actual y reloj) para volver a él más tarde: al retroceder
+ * Foto del estado de un shell (ficheros, carpeta actual y anterior, y reloj) para volver a él más tarde: al retroceder
  * un paso del tutorial se recupera el escenario tal y como estaba al empezar ese paso. Cada llamada a la
  * función devuelta crea un shell nuevo. Lo que el motor añada al estado del shell hay que copiarlo aquí.
  */
@@ -67,9 +67,11 @@ export function instantanea(shell: Shell, esperar?: (ms: number) => Promise<void
   const vfs = serializarVfs(shell.vfs);
   const reloj = copiaReloj(shell.reloj);
   const cwdInicial = formatearRuta(shell.rutaActual());
+  const anterior = shell.rutaAnterior();
+  const cwdAnterior = anterior ? formatearRuta(anterior) : undefined;
   const { politica } = shell;
   return () => {
-    const nuevo = new Shell({ vfs: deserializarVfs(vfs, { reloj: copiaReloj(reloj) }), cwdInicial, politica, esperar });
+    const nuevo = new Shell({ vfs: deserializarVfs(vfs, { reloj: copiaReloj(reloj) }), cwdInicial, cwdAnterior, politica, esperar });
     // El historial (flechas ↑ ↓) se conserva: las órdenes ya tecleadas siguen a mano.
     for (const linea of shell.historial.todas()) nuevo.historial.agregar(linea);
     return nuevo;

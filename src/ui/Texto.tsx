@@ -18,11 +18,11 @@ function enLinea(texto: string, clave: string): ReactNode[] {
 }
 
 /**
- * Código en línea: no se parte por dentro (antes salía `C:` en una línea y `\Users` en otra).
- * En móvil, una ruta larga puede pasar a la línea siguiente justo tras una `\` (ver global.css).
+ * Código en línea: no se parte por dentro (así `/home` no se separa de `/neo`).
+ * En móvil, una ruta larga puede pasar a la línea siguiente justo tras una `/` (ver global.css).
  */
 function Codigo({ texto }: { texto: string }) {
-  const trozos = texto.split(/(?<=\\)/);
+  const trozos = texto.split(/(?<=\/)/);
   if (trozos.length < 3) return <code className="codigo">{texto}</code>;
   return (
     <code className="codigo">

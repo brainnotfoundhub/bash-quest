@@ -303,12 +303,12 @@ label:hover > input[type='checkbox'] {
    línea siguiente. Solo en pantallas muy estrechas una ruta larga puede cortarse tras una `\`. */
 .codigo,
 .codigo__trozo {
-  white-space: nowrap;
+  white-space: pre;
 }
 
 @media (max-width: 480px) {
   .codigo:has(.codigo__trozo) {
-    white-space: normal;
+    white-space: pre-wrap;
   }
 
   /* Espacio de anchura cero tras cada `\`: el único sitio donde se puede cortar. */

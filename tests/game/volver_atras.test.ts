@@ -10,7 +10,7 @@ const [m] = MISIONES_DE_PRUEBA;
 describe('instantanea', () => {
   it('recupera ficheros, carpeta actual y reloj, y conserva el historial', async () => {
     const shell = crearEscenario(m, { reloj: '01/02/2020 10:00' });
-    const nuevo = rutaAbsoluta('/home/alumno/nuevo.txt');
+    const nuevo = rutaAbsoluta('/home/neo/nuevo.txt');
     const foto = instantanea(shell);
     shell.vfs.escribirFichero(nuevo, 'x');
     (shell.reloj as RelojAjustable).ajustar(new Date(2030, 0, 1));
@@ -18,7 +18,7 @@ describe('instantanea', () => {
 
     const vuelta = foto();
     expect(vuelta.vfs.buscar(nuevo)).toBeNull();
-    expect(formatearRuta(vuelta.rutaActual())).toBe('/home/alumno');
+    expect(formatearRuta(vuelta.rutaActual())).toBe('/home/neo');
     expect(vuelta.reloj.ahora().getFullYear()).toBe(2020);
     expect(vuelta.historial.todas()).toEqual(['una orden']);
 
