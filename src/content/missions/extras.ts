@@ -354,7 +354,7 @@ export const EXTRAS: Record<string, ExtraDef> = {
           nombre: 'Altas de verdad',
           t: 'script',
           ruta: '/home/neo/Consola/altas.sh',
-          casos: [{ args: ['< /dev/null ; sudo bash altas.sh'], stdin: ['0', '1', 'kid', '2', 'kid', '0'], salidaEsperada: ['Alta de kid', 'Sí'], modo: 'contiene', efectosFs: [{ usuario: 'kid', casa: '/home/kid' }] }],
+          casos: [{ args: ['; sudo bash altas.sh'], stdin: ['0', '1', 'kid', '2', 'kid', '0'], salidaEsperada: ['Alta de kid', 'Sí'], modo: 'contiene', efectosFs: [{ usuario: 'kid', casa: '/home/kid' }] }],
         },
         { nombre: 'Sin repetir a nadie', t: 'script', ruta: '/home/neo/Consola/altas.sh', casos: [{ stdin: ['1', 'neo', '2', 'nadie9', '0'], salidaEsperada: ['Ya existe', 'No'], modo: 'contiene', noContiene: ['Alta de'] }] },
       ],
