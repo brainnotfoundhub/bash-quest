@@ -1,7 +1,7 @@
 // Laboratorio (GDD 13): terminal libre. Su disco se guarda en este navegador, por usuario
 // (`bashquest:{clave}:lab`), y nunca se sube a la red.
 
-import { SISTEMA } from '../content/missions/sistema';
+import { CLAVE_NEO, SISTEMA, texto } from '../content/missions/sistema';
 import { CASA, type Politica, type SemillaVfs, Shell, type VfsJson, Vfs, deserializarVfs, formatearRuta, rutaAbsoluta, serializarVfs } from '../engine';
 
 /** Disco inicial: el sistema y una carpeta personal con algo que tocar. */
@@ -9,7 +9,7 @@ export const SEMILLA_LABORATORIO: SemillaVfs = {
   ...SISTEMA,
   home: {
     neo: {
-      Documentos: { 'leeme.txt': 'Esto es tu laboratorio: aquí puedes probar y romper lo que quieras.\n', 'tripulacion.txt': 'Trinity\nNeo\nMouse\nApoc\nMorfeo\nSwitch\nTanque\n' },
+      Documentos: { 'leeme.txt': texto('Esto es tu laboratorio: aquí puedes probar y romper lo que quieras.', `Si sudo te pide la contraseña, es ${CLAVE_NEO}.`), 'tripulacion.txt': 'Trinity\nNeo\nMouse\nApoc\nMorfeo\nSwitch\nTanque\n' },
       Descargas: {},
       '.oculto.txt': 'Me has encontrado.\n',
     },
@@ -44,7 +44,7 @@ function desdeEstado(e: EstadoLaboratorio, politica: Politica): Shell | null {
   try {
     const vfs = deserializarVfs(e.vfs);
     if (!vfs.esCarpeta(rutaAbsoluta(CASA))) return null; // de cuando el usuario era otro
-    const cwd = vfs.esCarpeta(rutaAbsoluta(e.cwd)) ? e.cwd : CWD_LABORATORIO;
+    const cwd = vfs.mirar(rutaAbsoluta(e.cwd)).ok && vfs.esCarpeta(rutaAbsoluta(e.cwd)) ? e.cwd : CWD_LABORATORIO;
     return new Shell({ vfs, cwdInicial: cwd, politica });
   } catch {
     return null;
@@ -83,9 +83,9 @@ export function borrarLaboratorio(usuario: string): void {
 }
 
 /** Importa un laboratorio exportado (JSON). `null` si el fichero no es válido. */
-export function importarLaboratorio(texto: string, politica: Politica): Shell | null {
+export function importarLaboratorio(json: string, politica: Politica): Shell | null {
   try {
-    const e = JSON.parse(texto) as EstadoLaboratorio;
+    const e = JSON.parse(json) as EstadoLaboratorio;
     if (e?.version !== 1 || !e.vfs || typeof e.cwd !== 'string') return null;
     return desdeEstado(e, politica);
   } catch {

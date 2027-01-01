@@ -1,5 +1,5 @@
 import { bytesDe, comparar } from '../orden';
-import { puede, textoPermisos } from '../usuarios';
+import { textoPermisos } from '../usuarios';
 import type { Carpeta, Nodo } from '../vfs';
 import { type Ctx, MENSAJE, mirar, opciones, unir } from './comun';
 
@@ -117,7 +117,7 @@ export function listar(c: Ctx): number {
   const conTitulo = rutas.length > 1 || op.has('R');
   let primera = ficheros.length === 0;
   const abrir = (ruta: string, nodo: Carpeta) => {
-    if (!puede(nodo, 4)) {
+    if (!c.vfs.puede(nodo, 4)) {
       c.error('DENEGADO', `${c.nombre}: no se puede abrir el directorio '${ruta}': ${MENSAJE.DENEGADO}`);
       codigo = 2;
       return;
@@ -126,6 +126,15 @@ export function listar(c: Ctx): number {
     primera = false;
     if (conTitulo) c.escribir(`${enTexto(ruta)}:\n`);
     const hijos = ordenar([...nodo.hijos.values()].filter((h) => op.has('a') || !h.nombre.startsWith('.')).map((h) => ({ nombre: h.nombre, nodo: h })));
+    // Con `r` pero sin `x` se ven los nombres y nada más.
+    if (!c.vfs.puede(nodo, 1)) {
+      for (const h of hijos) c.error('DENEGADO', `${c.nombre}: no se puede acceder a '${unir(ruta, h.nombre)}': ${MENSAJE.DENEGADO}`);
+      if (hijos.length) codigo = codigo || 1;
+      if (op.has('l')) c.escribir('total 0\n');
+      const n = hijos.map((h) => enTexto(h.nombre));
+      c.escribir(op.has('l') ? n.map((x) => `-????????? ? ? ? ?            ? ${x}\n`).join('') : n.length ? `${n.join(c.aPantalla ? '  ' : '\n')}\n` : '');
+      return;
+    }
     const padre = c.vfs.buscar(c.resolver(unir(ruta, '..'))) ?? nodo;
     const puntos = op.has('a') ? [{ nombre: '.', nodo: nodo as Nodo }, { nombre: '..', nodo: padre }] : [];
     const todos = op.has('r') ? [...hijos, ...puntos.reverse()] : [...puntos, ...hijos];

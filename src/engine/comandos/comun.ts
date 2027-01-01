@@ -1,29 +1,77 @@
 // Lo que comparten las órdenes: entrada y salida, errores y opciones.
 
 import type { CodigoError } from '../errores';
-import type { Entrada, Interrupcion } from '../io';
+import type { Estado } from '../estado';
+import type { Editor, Entrada, Interrupcion } from '../io';
 import type { RutaAbs } from '../rutas';
+import type { HechoLinea, Shell } from '../shell';
+import type { Identidad } from '../usuarios';
 import type { ErrorVfs, Nodo, Resultado, Vfs } from '../vfs';
+
+/** Lo que llega por `|` o `<`. Se gasta al leerlo: en un bucle, cada `read` se lleva una línea. */
+export class Fuente {
+  private texto: string;
+  readonly carpeta: boolean;
+  constructor(texto: string, carpeta = false) {
+    this.texto = texto;
+    this.carpeta = carpeta;
+  }
+  todo(): string {
+    const t = this.texto;
+    this.texto = '';
+    return t;
+  }
+  /** `null` si no queda nada. */
+  linea(): string | null {
+    if (this.texto === '') return null;
+    const i = this.texto.indexOf('\n');
+    const l = i < 0 ? this.texto : this.texto.slice(0, i);
+    this.texto = i < 0 ? '' : this.texto.slice(i + 1);
+    return l;
+  }
+}
 
 export interface Ctx {
   nombre: string;
   args: string[];
   vfs: Vfs;
+  cwd: RutaAbs;
   /** Lo que llega por `|` o `<`; `null` si la entrada es el teclado. */
-  entrada: string | null;
+  fuente: Fuente | null;
   /** La salida va a la pantalla (no a un fichero ni a otra orden). */
   aPantalla: boolean;
   ancho: number;
   alto: number;
   teclado?: Entrada;
   interrupcion?: Interrupcion;
+  editor?: Editor;
+  /** Cómo empieza un error del propio bash: `bash: ` o `script.sh: línea 3: `. */
+  prefijo: string;
+  shell: Shell;
+  estado: Estado;
   resolver(texto: string): RutaAbs;
   escribir(texto: string, pintado?: string): void;
   /** Mensaje de error auténtico, sin el salto de línea final. Anota el código para el tutor. */
   error(codigo: CodigoError, texto: string): void;
+  /** Texto que sale por el canal de errores sin ser un fallo. */
+  avisar(texto: string): void;
+  /** Aviso del simulador que no es un fallo. */
+  nota(texto: string): void;
   /** Aviso del simulador. */
   aula(codigo: CodigoError, texto: string): void;
   limpiar(): void;
+  /** Escribe en el terminal aunque la salida vaya a un fichero. */
+  preguntar(texto: string): void;
+  /** Espera simulada. `false` si se ha pulsado Ctrl+C. */
+  esperar(ms: number): Promise<boolean>;
+  /** Lanza otra orden, si hace falta con otra identidad. */
+  lanzar(palabras: string[], quien?: Identidad): Promise<number>;
+  /** Ejecuta un script en su propio bash. */
+  script(nombre: string, texto: string, args: string[], o?: { sh?: boolean; traza?: boolean; eco?: boolean }): Promise<number>;
+  /** `source` */
+  incluir(nombre: string, texto: string, args: string[]): Promise<number>;
+  hecho(h: HechoLinea): void;
+  cerrarTerminal(): void;
 }
 
 export type Comando = (c: Ctx) => number | Promise<number>;
@@ -93,7 +141,11 @@ export function opciones(c: Ctx, a: Admitidas): { op: Set<string>; resto: string
 
 /** Lee del teclado hasta Ctrl+D, o usa lo que llega por `|` o `<`. */
 export async function leerEntrada(c: Ctx, porLinea?: (l: string) => void): Promise<string> {
-  if (c.entrada !== null) return c.entrada;
+  if (c.fuente?.carpeta) {
+    c.error('ES_CARPETA', `${c.nombre}: -: ${MENSAJE.ES_CARPETA}`);
+    return '';
+  }
+  if (c.fuente) return c.fuente.todo();
   let todo = '';
   for (;;) {
     const l = (await c.teclado?.leerLinea()) ?? null;

@@ -1,7 +1,7 @@
 // Disco simulado: carpetas y ficheros con dueño, grupo y permisos. No hay enlaces simbólicos.
 
 import { type RutaAbs, nombreFinal, rutaPadre } from './rutas';
-import { type Propiedad, propiedadInicial, propiedadNueva, puede } from './usuarios';
+import { type Identidad, NEO, type Propiedad, propiedadInicial, propiedadNueva, puede } from './usuarios';
 
 export interface Fichero extends Propiedad {
   tipo: 'fichero';
@@ -77,6 +77,8 @@ export function esFicheroSemilla(n: NodoSemilla): n is string | FicheroSemilla {
 export class Vfs {
   readonly reloj: Reloj;
   raiz: Carpeta;
+  /** Quién está ejecutando órdenes ahora. Lo cambian `sudo` y `su`. */
+  quien: Identidad = NEO;
 
   constructor(semilla: SemillaVfs = {}, opciones: { reloj?: Reloj } = {}) {
     this.reloj = opciones.reloj ?? new RelojAjustable();
@@ -95,6 +97,14 @@ export class Vfs {
 
   private sembrar(carpeta: Carpeta, arbol: SemillaVfs, base: string[]): void {
     for (const [nombre, valor] of Object.entries(arbol)) {
+      // `'.'` lleva el dueño y los permisos de la propia carpeta.
+      if (nombre === '.' && typeof valor === 'object') {
+        const { modo, dueno, grupo } = valor as FicheroSemilla;
+        carpeta.modo = modo ?? carpeta.modo;
+        carpeta.dueno = dueno ?? carpeta.dueno;
+        carpeta.grupo = grupo ?? dueno ?? carpeta.grupo;
+        continue;
+      }
       if (nombre === '' || nombre === '.' || nombre === '..' || nombre.includes('/')) throw new Error(`Nombre no válido en la semilla: ${nombre}`);
       if (esFicheroSemilla(valor)) {
         const inicial = propiedadInicial({ partes: [...base, nombre] }, false);
@@ -134,7 +144,7 @@ export class Vfs {
     let actual: Nodo = this.raiz;
     for (const parte of ruta.partes) {
       if (actual.tipo !== 'carpeta') return fallo('NO_ES_CARPETA');
-      if (!puede(actual, 1)) return fallo('DENEGADO');
+      if (!this.puede(actual, 1)) return fallo('DENEGADO');
       const sig = actual.hijos.get(parte);
       if (!sig) return fallo('NO_EXISTE');
       actual = sig;
@@ -142,25 +152,25 @@ export class Vfs {
     return ok(actual);
   }
 
-  /** Contenido de un fichero, si `neo` puede leerlo. */
+  /** Contenido de un fichero, si quien pregunta puede leerlo. */
   leer(n: Fichero): Resultado<string> {
-    return puede(n, 4) ? ok(n.contenido) : fallo('DENEGADO');
+    return this.puede(n, 4) ? ok(n.contenido) : fallo('DENEGADO');
   }
 
-  /** La carpeta de `ruta`, si `neo` puede crear o quitar cosas en ella. */
+  /** La carpeta de `ruta`, si quien pregunta puede crear o quitar cosas en ella. */
   carpetaPara(ruta: RutaAbs): Resultado<Carpeta> {
     const r = this.mirar(rutaPadre(ruta) ?? ruta);
     if (!r.ok) return r;
     if (r.valor.tipo !== 'carpeta') return fallo('NO_ES_CARPETA');
-    return puede(r.valor, 2) && puede(r.valor, 1) ? ok(r.valor) : fallo('DENEGADO');
+    return this.puede(r.valor, 2) && this.puede(r.valor, 1) ? ok(r.valor) : fallo('DENEGADO');
   }
 
-  /** Lo que hace `neo` al escribir: crea el fichero o cambia el que hay, si tiene permiso. */
+  /** Lo que hace una orden al escribir: crea el fichero o cambia el que hay, si tiene permiso. */
   escribir(ruta: RutaAbs, contenido: string, anadir = false): Resultado {
     const n = this.mirar(ruta);
     if (n.ok) {
       if (n.valor.tipo === 'carpeta') return fallo('ES_CARPETA');
-      if (!puede(n.valor, 2)) return fallo('DENEGADO');
+      if (!this.puede(n.valor, 2)) return fallo('DENEGADO');
       n.valor.contenido = anadir ? n.valor.contenido + contenido : contenido;
       n.valor.mtime = this.reloj.ahora();
       return ok(undefined);
@@ -168,7 +178,7 @@ export class Vfs {
     if (n.error !== 'NO_EXISTE') return n;
     const c = this.carpetaPara(ruta);
     if (!c.ok) return c;
-    this.poner(c.valor, { tipo: 'fichero', nombre: nombreFinal(ruta), contenido, mtime: this.reloj.ahora(), ...propiedadNueva(false) });
+    this.poner(c.valor, { tipo: 'fichero', nombre: nombreFinal(ruta), contenido, mtime: this.reloj.ahora(), ...propiedadNueva(this.quien, false) });
     return ok(undefined);
   }
 
@@ -183,7 +193,12 @@ export class Vfs {
   }
 
   carpetaNueva(nombre: string): Carpeta {
-    return this.nuevaCarpeta(nombre, propiedadNueva(true));
+    return this.nuevaCarpeta(nombre, propiedadNueva(this.quien, true));
+  }
+
+  /** 4 = leer, 2 = escribir, 1 = ejecutar o entrar, para quien está ejecutando órdenes. */
+  puede(n: Nodo, bit: 1 | 2 | 4): boolean {
+    return puede(this.quien, n, bit);
   }
 
   esCarpeta(ruta: RutaAbs): boolean {

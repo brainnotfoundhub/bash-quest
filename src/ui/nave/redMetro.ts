@@ -2,7 +2,7 @@
 // las vías y qué línea agrupa cada bloque de misiones. Solo ambientación: no cambia reglas.
 
 /** Medidas del plano, en unidades propias. Todo lo demás se coloca en % de estas medidas. */
-export const PLANO = { ancho: 1508, alto: 680 };
+export const PLANO = { ancho: 1900, alto: 680 };
 
 export type Punto = readonly [x: number, y: number];
 
@@ -16,29 +16,37 @@ export interface Estacion {
 
 /** Una por misión, en orden, y La Prueba al final. */
 export const ESTACIONES: Estacion[] = [
-  { punto: [120, 584], nombre: 'abajo', ramal: [154, 550] },
-  { punto: [300, 584], nombre: 'abajo', ramal: [334, 550] },
-  { punto: [480, 584], nombre: 'abajo', ramal: [514, 550] },
-  { punto: [660, 490], nombre: 'derecha', ramal: [626, 456] },
-  { punto: [660, 322], nombre: 'derecha', ramal: [626, 356] },
-  { punto: [560, 200], nombre: 'derecha', ramal: [526, 234] },
-  { punto: [390, 150], nombre: 'arriba', ramal: [424, 184] },
-  { punto: [180, 150], nombre: 'arriba', ramal: [214, 184] },
-  { punto: [330, 420], nombre: 'abajo', ramal: [364, 386] },
-  { punto: [500, 420], nombre: 'abajo', ramal: [534, 386] },
-  { punto: [856, 420], nombre: 'arriba', ramal: [890, 454] },
-  { punto: [990, 420], nombre: 'abajo', ramal: [956, 386] },
-  { punto: [1130, 280], nombre: 'derecha', ramal: [1096, 246] },
-  { punto: [1360, 150], nombre: 'abajo' },
+  { punto: [120, 550], nombre: 'abajo', ramal: [154, 516] },
+  { punto: [325, 550], nombre: 'abajo', ramal: [359, 516] },
+  { punto: [530, 550], nombre: 'abajo', ramal: [564, 516] },
+  { punto: [730, 460], nombre: 'derecha', ramal: [696, 426] },
+  { punto: [730, 330], nombre: 'derecha', ramal: [696, 364] },
+  { punto: [630, 210], nombre: 'derecha', ramal: [596, 244] },
+  { punto: [420, 160], nombre: 'arriba', ramal: [454, 194] },
+  { punto: [190, 160], nombre: 'arriba', ramal: [224, 194] },
+  { punto: [370, 400], nombre: 'abajo', ramal: [404, 366] },
+  { punto: [585, 400], nombre: 'abajo', ramal: [619, 366] },
+  { punto: [1000, 400], nombre: 'arriba', ramal: [1034, 434] },
+  { punto: [1212, 400], nombre: 'arriba', ramal: [1178, 434] },
+  { punto: [1386, 530], nombre: 'abajo', ramal: [1420, 496] },
+  { punto: [1530, 430], nombre: 'derecha', ramal: [1496, 396] },
+  { punto: [1530, 310], nombre: 'derecha', ramal: [1496, 344] },
+  { punto: [1440, 200], nombre: 'derecha', ramal: [1406, 234] },
+  { punto: [1260, 160], nombre: 'arriba', ramal: [1294, 194] },
+  { punto: [1080, 160], nombre: 'arriba', ramal: [1114, 194] },
+  { punto: [880, 160], nombre: 'arriba' },
 ];
 
 /** Curvas de la vía que sale de cada estación (por número de misión) hacia la siguiente. */
 const CURVAS: Record<number, Punto[]> = {
-  3: [[566, 584]],
-  5: [[660, 300]],
-  6: [[510, 150]],
-  8: [[180, 330], [270, 420]],
-  13: [[1260, 150]],
+  3: [[640, 550]],
+  5: [[730, 310]],
+  6: [[580, 160]],
+  8: [[190, 310], [280, 400]],
+  12: [[1342, 530]],
+  13: [[1430, 530]],
+  15: [[1530, 290]],
+  16: [[1400, 160]],
 };
 
 /** Vía de la misión `n` a la siguiente. */
@@ -56,7 +64,7 @@ export const LINEAS: Linea[] = [
   { nombre: 'La terminal', desde: 1, hasta: 5, color: '#2ee66b' },
   { nombre: 'Las puertas', desde: 6, hasta: 9, color: '#35e0cf' },
   { nombre: 'El equipo', desde: 10, hasta: 12, color: '#c2f24a' },
-  { nombre: 'Los scripts', desde: 13, hasta: 14, color: '#ff7b74' },
+  { nombre: 'Los scripts', desde: 13, hasta: 19, color: '#ff7b74' },
 ];
 
 export const lineaDe = (n: number): Linea => LINEAS.find((l) => n >= l.desde && n <= l.hasta) ?? LINEAS[LINEAS.length - 1];

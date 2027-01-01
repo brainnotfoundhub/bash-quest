@@ -1,8 +1,10 @@
 // La web funciona aunque falten misiones, tareas o transparencias.
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { completarTarea, nivelAlcanzado, nota, nuevoIntento, siguienteTarea } from '../../src/game/prueba';
 import { ajustar, presentacionDe } from '../../src/game/transparencias';
+
+vi.mock('../../src/content/prueba', () => ({ TAREAS_PRUEBA: [], BASE_PRUEBA: {} }));
 
 describe('sin contenido', () => {
   it('La Prueba sin tareas no regala nota ni nivel', () => {

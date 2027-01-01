@@ -3,11 +3,14 @@
 import { describe, expect, it } from 'vitest';
 import { MISIONES } from '../src/content/missions';
 import { type Bloque, TRANSPARENCIAS } from '../src/content/transparencias';
-import { SalidaCapturada, type Shell } from '../src/engine';
+import { SalidaCapturada, type Shell, rutaAbsoluta } from '../src/engine';
 import { crearEscenario } from '../src/game/escenario';
 import { lineasConsola } from '../src/game/transparencias';
 
 const consolas = (b: Bloque): string[][] => (b.t === 'consola' ? [b.lineas] : b.t === 'dos' ? [...consolas(b.izq), ...consolas(b.der)] : b.t === 'rotulo' ? consolas(b.bloque) : []);
+
+type Script = Extract<Bloque, { t: 'script' }>;
+const scripts = (b: Bloque): Script[] => (b.t === 'script' ? [b] : b.t === 'dos' ? [...scripts(b.izq), ...scripts(b.der)] : b.t === 'rotulo' ? scripts(b.bloque) : []);
 
 async function decir(shell: Shell, orden: string): Promise<string[]> {
   const salida: SalidaCapturada = new SalidaCapturada();
@@ -27,6 +30,7 @@ describe('transparencias', () => {
       const m = MISIONES[t.mision - 1];
       for (const d of t.diapos) {
         const shell = crearEscenario(m, null, async () => {});
+        for (const x of d.cuerpo.flatMap(scripts)) shell.vfs.escribirFichero(rutaAbsoluta(`${m.cwdInicial}/${x.nombre}`), `${x.lineas.join('\n')}\n`);
         for (const o of d.antes ?? []) await decir(shell, o);
         for (const lineas of d.cuerpo.flatMap(consolas)) {
           const l = lineasConsola(lineas);

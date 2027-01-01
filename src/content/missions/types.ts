@@ -17,8 +17,28 @@ export type FsAssert =
       contiene?: string;
       lineas?: string[];
       regex?: string;               // el contenido completo cumple la expresión (flag 'i', sin 'm': ^ es el inicio del fichero)
+      noContiene?: string;
       todasContienen?: string;      // todas las líneas no vacías contienen el texto
     }
+  | {
+      permisos: string;             // ruta
+      modo?: string;                // en octal: '755'
+      dueno?: string;
+      grupo?: string;
+    }
+  | {
+      usuario: string;
+      principal?: string;           // su grupo principal
+      grupos?: string[];            // está en todos estos (también vale el principal)
+      sinGrupos?: string[];
+      casa?: string;
+      shell?: string;
+      clave?: string;               // su contraseña, sin cifrar
+    }
+  | { noHayUsuario: string }
+  | { hayGrupo: string }
+  | { noHayGrupo: string }
+  | { proceso: string; vivo: boolean }   // expresión que cumple su orden (como sale en `ps -eF`)
   | { arbolIgual: string; esperado: SeedNode };
 
 export type Validator =

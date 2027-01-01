@@ -54,6 +54,8 @@ export class Consola {
   private col = 0;
   /** La tecla anterior fue Tab: la segunda seguida enseña las posibilidades. */
   private tabAntes = false;
+  /** Contraseña: se lee sin enseñar nada, ni asteriscos. */
+  private oculta = false;
   /** Cambia con cada escenario nuevo: las órdenes de un escenario anterior ya no pintan. */
   private generacion = 0;
 
@@ -110,7 +112,7 @@ export class Consola {
     }
     this.interrupcion.pedir();
     if (this.modo === 'linea' || this.modo === 'tecla') {
-      if (this.modo === 'linea') this.escribirCrudo(this.ed.alFinal());
+      if (this.modo === 'linea' && !this.oculta) this.escribirCrudo(this.ed.alFinal());
       this.terminarLectura(null);
     }
   }
@@ -131,6 +133,7 @@ export class Consola {
       return;
     }
     const enComando = this.modo === 'comando';
+    if (!enComando && this.oculta) return this.teclaOculta(t);
     const segundoTab = this.tabAntes;
     this.tabAntes = t === '\t';
     switch (t) {
@@ -174,6 +177,16 @@ export class Consola {
     }
     if (t.startsWith('\x1b') || t < ' ') return; // otras teclas de control: nada
     this.escribirCrudo(this.ed.insertar(t));
+  }
+
+  private teclaOculta(t: string): void {
+    if (t === '\r') {
+      this.escribirCrudo('\r\n');
+      this.col = 0;
+      this.terminarLectura(this.ed.texto);
+    } else if (t === '\x04' && this.ed.texto === '') this.terminarLectura(null);
+    else if (t === '\x7f' || t === '\b') this.ed.borrarAtras();
+    else if (t >= ' ') this.ed.insertar(t);
   }
 
   private tab(segundo: boolean): void {
@@ -263,9 +276,10 @@ export class Consola {
 
   /** Teclado para las órdenes que preguntan. */
   private entrada: Entrada = {
-    leerLinea: () =>
+    leerLinea: (oculta = false) =>
       new Promise((resolver) => {
         if (this.interrupcion.pendiente) return resolver(null);
+        this.oculta = oculta;
         this.resolverLectura = resolver;
         this.ed = new EditorLinea(this.term.cols, this.col);
         this.modo = 'linea';

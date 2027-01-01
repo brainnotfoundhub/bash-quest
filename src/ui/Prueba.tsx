@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { TUTOR_NAME } from '../config';
 import { Avatar } from './avatar/Avatar';
-import { LINEA_PRUEBA, PERSONAJES } from './nave/historia';
+import { ESCENA_PRUEBA, type Linea, PERSONAJES } from './nave/historia';
 import { MISIONES, NUM_MISIONES, NUMERO_PRUEBA } from '../content/missions';
 import { NIVELES_PRUEBA, TAREAS_PRUEBA } from '../content/prueba';
 import { type Shell, formatearRuta } from '../engine';
@@ -305,6 +305,26 @@ function Prueba() {
   );
 }
 
+/** Foco sin desplazar el panel: la escena tiene que verse desde la primera frase. */
+const enfocar = (b: HTMLButtonElement | null) => b?.focus({ preventScroll: true });
+
+/** Escena corta, con todas las frases a la vista: antes de un examen no se hace esperar a nadie. */
+function Dialogo({ lineas }: { lineas: Linea[] }) {
+  return (
+    <div className="prueba__dialogo">
+      {lineas.map((l) => (
+        <div key={l.texto}>
+          <Avatar variante={PERSONAJES[l.quien].avatar} hablando={false} ancho={44} />
+          <p>
+            {l.rotulo && <span className="tutor__etiqueta">{l.rotulo}</span>}
+            <strong>{PERSONAJES[l.quien].nombre}:</strong> {l.texto}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Intro({
   enCurso,
   hechas,
@@ -322,12 +342,7 @@ function Intro({
     <div className="tutor__bloque">
       <p className="tutor__etiqueta">Misión {NUMERO_PRUEBA}</p>
       <h2>La Prueba</h2>
-      <div className="prueba__morfeo">
-        <Avatar variante={PERSONAJES[LINEA_PRUEBA.quien].avatar} hablando={false} ancho={64} />
-        <p>
-          <strong>{PERSONAJES[LINEA_PRUEBA.quien].nombre}:</strong> {LINEA_PRUEBA.texto}
-        </p>
-      </div>
+      <Dialogo lineas={ESCENA_PRUEBA.inicio} />
       <p>Es el examen final: {TAREAS_PRUEBA.length} tareas en 5 niveles, de lo más fácil a lo más difícil.</p>
       <ul className="prueba__reglas">
         <li>
@@ -350,7 +365,7 @@ function Intro({
       <div className="tutor__acciones">
         {enCurso ? (
           <>
-            <button type="button" className="boton" onClick={alContinuar} autoFocus>
+            <button type="button" className="boton" onClick={alContinuar} ref={enfocar}>
               Continuar (tarea {hechas + 1})
             </button>
             <button type="button" className="boton boton--secundario" onClick={alEmpezar}>
@@ -358,7 +373,7 @@ function Intro({
             </button>
           </>
         ) : (
-          <button type="button" className="boton" onClick={alEmpezar} autoFocus>
+          <button type="button" className="boton" onClick={alEmpezar} ref={enfocar}>
             Empezar la prueba
           </button>
         )}
@@ -405,6 +420,7 @@ function Final({ intento }: { intento: IntentoPrueba }) {
     <div className="tutor__bloque">
       <p className="tutor__etiqueta">Resultado</p>
       <h2>Prueba terminada</h2>
+      <Dialogo lineas={n >= 5 ? ESCENA_PRUEBA.nivelMaximo : ESCENA_PRUEBA.fin} />
       <p>
         Nivel alcanzado: <strong>{n} de 5</strong>
         {n > 0 && <> ({NIVELES_PRUEBA[n - 1]})</>}.

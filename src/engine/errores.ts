@@ -24,4 +24,24 @@ export type CodigoError =
   | 'SIN_AYUDA'
   | 'VALOR_INCORRECTO'
   /** `find … -name *.txt` sin comillas. */
-  | 'PATRON_SIN_COMILLAS';
+  | 'PATRON_SIN_COMILLAS'
+  /** Un script sin permiso de ejecución. */
+  | 'SIN_X'
+  /** La primera línea del script (`#!`) no sirve. */
+  | 'INTERPRETE'
+  /** Hay que ser root. */
+  | 'HACE_FALTA_ROOT'
+  | 'CLAVE_INCORRECTA'
+  | 'NO_EXISTE_USUARIO'
+  | 'NO_EXISTE_GRUPO'
+  | 'USUARIO_REPETIDO'
+  | 'NO_EXISTE_PROCESO'
+  | 'NO_EXISTE_PAQUETE'
+  | 'SIN_RED'
+  /** Un equipo, un dominio o una tarjeta de red. */
+  | 'NO_EXISTE_EQUIPO'
+  /** `$(( ))`, `expr`… */
+  | 'CUENTA'
+  /** `[ ]` y `test`. */
+  | 'CONDICION'
+  | 'BUCLE_SIN_FIN';

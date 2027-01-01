@@ -1,6 +1,7 @@
 // Órdenes que informan: texto, fecha, calendario, usuarios y ayuda.
 
-import { FUERA, FUTURAS } from '../conocidas';
+import { FUERA } from '../conocidas';
+import { COMANDOS_MOTOR } from '.';
 import { USUARIO } from '../usuarios';
 import { type Comando, type Ctx, opciones, prueba } from './comun';
 import { manual } from './paginador';
@@ -133,7 +134,7 @@ export const whoami: Comando = (c) => {
     c.error('DEMASIADOS_ARGUMENTOS', `whoami: operando extra «${o.resto[0]}»\n${prueba(c)}`);
     return 1;
   }
-  c.escribir(`${USUARIO}\n`);
+  c.escribir(`${c.vfs.quien.usuario}\n`);
   return 0;
 };
 
@@ -177,6 +178,12 @@ export const help: Comando = async (c) => {
   return codigo;
 };
 
+/** Saca como error la ayuda de una orden: es lo que hacen muchas si les falta algo. */
+export async function ayudaComoError(c: Ctx): Promise<void> {
+  const t = (await ayudas()).ayuda as Record<string, string>;
+  c.error('FALTA_ARGUMENTO', (t[c.nombre === 'apt' ? 'apt-get' : c.nombre] ?? '').replace(/^\n/, '').replace(/\n$/, ''));
+}
+
 /** `orden --help`. `false` si esa orden no tiene ayuda propia. */
 export async function ayudaDe(c: Ctx, interna: boolean): Promise<boolean> {
   const t = await ayudas();
@@ -198,7 +205,8 @@ export const man: Comando = async (c) => {
   let codigo = 0;
   for (const p of resto) {
     if (Object.hasOwn(paginas, p)) await manual(c, `${p}(1)`, paginas[p]);
-    else if (FUTURAS.has(p) || FUERA.has(p)) c.aula('FUERA_DE_AULA', `El manual de «${p}» existe en Linux, pero no está en este simulador.`);
+    else if (Object.hasOwn(COMANDOS_MOTOR, p)) c.aula('SIN_AYUDA', `El manual de «${p}» no está en este simulador. Prueba con «${p} --help».`);
+    else if (FUERA.has(p)) c.aula('FUERA_DE_AULA', `El manual de «${p}» existe en Linux, pero no está en este simulador.`);
     else {
       c.error('SIN_AYUDA', `Ninguna entrada del manual para ${p}`);
       codigo = 16;

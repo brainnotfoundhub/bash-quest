@@ -137,7 +137,7 @@ function PintarBloque({ b, paso, ancho }: { b: Bloque; paso: number; ancho: numb
     case 'script':
       return (
         <div className="diapositiva__script">
-          <p>{b.nombre}: editor de texto</p>
+          <p>GNU nano 7.2 · {b.nombre}</p>
           <pre style={{ fontSize: px(letra(b.lineas, ancho)) }}>
             {b.lineas.map((l, i) => (
               <div key={i}>{l ? <Orden texto={l} /> : ' '}</div>

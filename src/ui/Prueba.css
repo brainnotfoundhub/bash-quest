@@ -43,20 +43,29 @@
 }
 
 /* Estilo «La nave»: Morfeo presenta La Prueba. */
-.prueba__morfeo {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
+.prueba__dialogo {
+  display: grid;
+  gap: 0.6rem;
   padding: 0.6rem;
   border: 1px solid var(--acento);
   background: rgb(6 20 11 / 0.6);
 }
 
-.prueba__morfeo p {
+.prueba__dialogo > div {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.prueba__dialogo p {
   margin: 0;
 }
 
-.prueba__morfeo .avatar {
+.prueba__dialogo .tutor__etiqueta {
+  display: block;
+}
+
+.prueba__dialogo .avatar {
   flex: none;
   border: 1px solid var(--borde);
 }

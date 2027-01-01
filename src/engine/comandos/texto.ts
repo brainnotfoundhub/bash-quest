@@ -2,7 +2,6 @@
 
 import { comodin } from '../expansion';
 import { bytesDe, comparar, lineasDe } from '../orden';
-import { puede } from '../usuarios';
 import type { Nodo } from '../vfs';
 import { type Comando, MENSAJE, leerEntrada, leerFichero, mirar, opciones, unir } from './comun';
 import { more as paginar } from './paginador';
@@ -16,7 +15,7 @@ export const cat: Comando = async (c) => {
   for (const f of o.resto.length ? o.resto : ['-']) {
     if (f === '-') {
       const t = await leerEntrada(c, sacar);
-      if (c.entrada !== null) sacar(t);
+      if (c.fuente) sacar(t);
       continue;
     }
     const r = leerFichero(c, f);
@@ -33,11 +32,11 @@ export const more: Comando = async (c) => {
   const o = opciones(c, { otras: 'cdeflnpsu' });
   if (!o) return 1;
   if (!o.resto.length) {
-    if (c.entrada === null) {
+    if (!c.fuente) {
       c.error('FALTA_ARGUMENTO', "more: uso incorrecto\nPruebe 'more --help' para más información.");
       return 1;
     }
-    await paginar(c, c.entrada);
+    await paginar(c, c.fuente.todo());
     return 0;
   }
   for (const f of o.resto) {
@@ -135,7 +134,7 @@ export const grep: Comando = async (c) => {
   };
   const recorrer = (ruta: string, n: Nodo) => {
     if (n.tipo === 'carpeta') for (const h of n.hijos.values()) recorrer(ruta ? unir(ruta, h.nombre) : h.nombre, h);
-    else if (puede(n, 4)) probar(ruta, n.contenido);
+    else if (c.vfs.puede(n, 4)) probar(ruta, n.contenido);
   };
   if (!ficheros.length && !recursivo) probar(null, await leerEntrada(c));
   for (const f of ficheros.length ? ficheros : recursivo ? [''] : []) {
@@ -192,7 +191,7 @@ export const file: Comando = (c) => {
       que = `cannot open \`${f}' (${n.error === 'DENEGADO' ? 'Permission denied' : n.error === 'NO_ES_CARPETA' ? 'Not a directory' : 'No such file or directory'})`;
       c.error(n.error, '');
     } else if (n.valor.tipo === 'carpeta') que = n.valor.modo & 0o1000 ? 'sticky, directory' : 'directory';
-    else que = !puede(n.valor, 4) ? 'regular file, no read permission' : tipoDe(n.valor.contenido);
+    else que = !c.vfs.puede(n.valor, 4) ? 'regular file, no read permission' : tipoDe(n.valor.contenido);
     c.escribir(`${`${f}:`.padEnd(ancho)}${que}\n`);
   }
   return 0;
@@ -237,7 +236,7 @@ export const find: Comando = (c) => {
   const recorrer = (ruta: string, n: Nodo, nombre: string) => {
     if (filtros.every((f) => f(n, nombre))) c.escribir(`${ruta}\n`);
     if (n.tipo !== 'carpeta') return;
-    if (!puede(n, 4) || !puede(n, 1)) {
+    if (!c.vfs.puede(n, 4) || !c.vfs.puede(n, 1)) {
       c.error('DENEGADO', `find: ‘${ruta}’: ${MENSAJE.DENEGADO}`);
       codigo = 1;
       return;

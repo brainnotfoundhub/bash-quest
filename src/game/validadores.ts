@@ -20,6 +20,8 @@ import {
   rutaPadre,
   serializarVfs,
 } from '../engine';
+import { claveCorrecta, grupo, gruposDe, usuario } from '../engine/cuentas';
+import { procesos } from '../engine/procesos';
 
 export interface EventoOrden {
   /** La línea tal como se escribió. */
@@ -182,11 +184,36 @@ export function comprobarFs(vfs: Vfs, a: FsAssert): string | null {
     const c = n.contenido;
     if (a.igual !== undefined && lineas(c).join('\n') !== lineas(a.igual).join('\n')) return `${a.contenido}: contenido distinto`;
     if (a.contiene !== undefined && !c.includes(a.contiene)) return `${a.contenido}: no contiene ${a.contiene}`;
+    if (a.noContiene !== undefined && c.includes(a.noContiene)) return `${a.contenido}: contiene ${a.noContiene}`;
     if (a.lineas && lineas(c).join('\n') !== a.lineas.join('\n')) return `${a.contenido}: líneas distintas`;
     if (a.regex !== undefined && !new RegExp(a.regex, 'i').test(c)) return `${a.contenido}: no cumple ${a.regex}`;
     if (a.todasContienen !== undefined && !lineas(c).filter((x) => x !== '').every((x) => x.includes(a.todasContienen!))) {
       return `${a.contenido}: no todas las líneas contienen ${a.todasContienen}`;
     }
+    return null;
+  }
+  if ('usuario' in a) {
+    const u = usuario(vfs, a.usuario);
+    if (!u) return `No existe el usuario ${a.usuario}`;
+    const suyos = gruposDe(vfs, u).map((g) => g.nombre);
+    if (a.principal !== undefined && suyos[0] !== a.principal) return `${a.usuario}: grupo principal ${suyos[0]}`;
+    if (a.grupos?.some((g) => !suyos.includes(g)) || a.sinGrupos?.some((g) => suyos.includes(g))) return `${a.usuario}: grupos ${suyos.join(', ')}`;
+    if (a.casa !== undefined && u.casa !== a.casa) return `${a.usuario}: carpeta ${u.casa}`;
+    if (a.shell !== undefined && u.shell !== a.shell) return `${a.usuario}: shell ${u.shell}`;
+    if (a.clave !== undefined && !claveCorrecta(vfs, a.usuario, a.clave)) return `${a.usuario}: otra contraseña`;
+    return null;
+  }
+  if ('noHayUsuario' in a) return usuario(vfs, a.noHayUsuario) ? `Existe el usuario ${a.noHayUsuario}` : null;
+  if ('hayGrupo' in a) return grupo(vfs, a.hayGrupo) ? null : `No existe el grupo ${a.hayGrupo}`;
+  if ('noHayGrupo' in a) return grupo(vfs, a.noHayGrupo) ? `Existe el grupo ${a.noHayGrupo}` : null;
+  if ('proceso' in a) return procesos(vfs).some((p) => new RegExp(a.proceso).test(p.orden)) === a.vivo ? null : `Proceso ${a.proceso}: vivo es ${!a.vivo}`;
+  if ('permisos' in a) {
+    const n = buscar(vfs, a.permisos);
+    if (!n) return `No existe ${a.permisos}`;
+    const modo = n.modo.toString(8);
+    if (a.modo !== undefined && modo !== a.modo) return `${a.permisos}: permisos ${modo}, no ${a.modo}`;
+    if (a.dueno !== undefined && n.dueno !== a.dueno) return `${a.permisos}: dueño ${n.dueno}, no ${a.dueno}`;
+    if (a.grupo !== undefined && n.grupo !== a.grupo) return `${a.permisos}: grupo ${n.grupo}, no ${a.grupo}`;
     return null;
   }
   if ('arbolIgual' in a) {
@@ -232,7 +259,7 @@ export async function probarCaso(vfs: Vfs, ruta: string, caso: CasoScript): Prom
     leerTecla: async () => entrada.shift() ?? null,
   };
   const salida = new SalidaCapturada();
-  await shell.ejecutar([`"${formatearRuta(abs)}"`, ...(caso.args ?? [])].join(' '), {
+  await shell.ejecutar([`${nodo.modo & 0o111 ? '' : 'bash '}"${formatearRuta(abs)}"`, ...(caso.args ?? [])].join(' '), {
     salida,
     teclado,
     guardarEnHistorial: false,

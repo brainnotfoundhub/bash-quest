@@ -14,7 +14,9 @@ import { crearEscenario } from '../src/game/escenario';
 import { escenarioTarea } from '../src/game/prueba';
 import { type EventoOrden, validar } from '../src/game/validadores';
 
-const sinEspera = async () => {};
+/** Lo que hace el alumno mientras una orden espera: nada, salvo que la solución la corte con Ctrl+C. */
+let alEsperar = () => {};
+const sinEspera = async () => alEsperar();
 
 /** Teclea una solución. `antes` se llama antes de cada orden, con lo hecho hasta entonces. */
 async function teclear(shell: Shell, s: Solucion, antes?: (orden: string, eventos: EventoOrden[]) => Promise<void>): Promise<EventoOrden[]> {
@@ -26,6 +28,14 @@ async function teclear(shell: Shell, s: Solucion, antes?: (orden: string, evento
     if (r !== '^C') return r;
     interrupcion.pedir();
     return null;
+  };
+  // Una orden que no termina sola: se deja correr un poco antes de cortarla.
+  let esperas = 0;
+  alEsperar = () => {
+    if (respuestas[0] !== '^C' || ++esperas <= 25) return;
+    respuestas.shift();
+    esperas = 0;
+    interrupcion.pedir();
   };
   const teclado: Entrada = { leerLinea: leer, leerTecla: leer };
   const editor: Editor = {
