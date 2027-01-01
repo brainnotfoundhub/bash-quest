@@ -25,13 +25,18 @@ function leerPrefs(): Preferencias {
   }
 }
 
-// El terminal siempre es verde (decisión del profesor, 05/12/2026).
+// El terminal siempre es verde (decisión del profesor, 05/12/2026), salvo las carpetas y los programas de `ls`.
 // Estilo «La nave»: fondo transparente para que se vea la pantalla del monitor CRT (Terminal.css).
 const COLORES = {
   background: '#00000000',
   foreground: '#3dff72',
   cursor: '#3dff72',
   yellow: '#d9b44a',
+  // Carpetas y programas en `ls`. xterm usa los tonos vivos con la negrita.
+  blue: '#6cb6ff',
+  brightBlue: '#6cb6ff',
+  green: '#b6ff5c',
+  brightGreen: '#b6ff5c',
 };
 
 export interface PropsTerminal {

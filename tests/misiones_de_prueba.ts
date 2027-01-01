@@ -19,8 +19,8 @@ const mision = (numero: number): MissionDef => {
     titulo: `Misión de prueba ${numero}`,
     introduccion: '',
     comandosNuevos: [`orden${numero}`],
-    baseFs: { home: { alumno: { 'serie.sh': 'de serie' } } },
-    cwdInicial: '/home/alumno',
+    baseFs: { home: { neo: { 'serie.sh': 'de serie' } } },
+    cwdInicial: '/home/neo',
     tutorial: [
       { id: `${id}-t0`, titulo: 'Leer', texto: 'Lee.', informativo: true },
       { id: `${id}-t1`, texto: 'Practica.', comandoSugerido: 'algo', explicacion: 'Eso.', validador: { t: 'ran', patron: '^algo$' } },

@@ -22,7 +22,7 @@ export interface Tarjeta {
 export type Bloque =
   /**
    * Consola. Cada línea es:
-   *  - `alumno@aula:~$ orden`: lo que se teclea (`$ orden` si el prompt completo no importa).
+   *  - `neo@nave:~$ orden`: lo que se teclea (`$ orden` si el prompt completo no importa).
    *  - Cualquier otra: lo que responde el sistema. `«S»` marca lo que teclea el usuario, y `…` un corte.
    * Un test ejecuta las órdenes en el escenario de la misión y comprueba que responde eso.
    */

@@ -10,7 +10,7 @@ const ev = (linea: string, extra: Partial<EventoOrden> = {}): EventoOrden => ({
   salida: '',
   codigos: [],
   cwd: '/',
-  prompt: 'alumno@aula:/$ ',
+  prompt: 'neo@nave:/$ ',
   ...extra,
 });
 

@@ -8,14 +8,12 @@ Web (cuando se active GitHub Pages): https://brainnotfoundhub.github.io/bash-que
 
 ## Estado
 
-**Esqueleto.** Están la interfaz, las reglas del juego, el panel del profesor y las reglas de Firestore, adaptados de una web anterior del mismo autor. Falta lo propio de Linux:
+**Misiones 1 a 5 jugables**, de las 18 previstas. Están el motor de la terminal, los tutoriales, retos, extras, alertas, chuleta, transparencias e historia de esas cinco. Falta:
 
-- **Motor** (`src/engine`): es provisional. El terminal acepta texto, pero todavía no ejecuta ninguna orden.
-- **Contenido** (`src/content`): no hay misiones, retos extra, alertas, tareas de La Prueba, chuleta ni transparencias. Están previstas 18 misiones y La Prueba.
-- **Historia y rangos**: la historia está vacía y los rangos son provisionales.
-- **Mapa** (`src/ui/redMetro.ts`): tiene 14 estaciones dibujadas y harán falta 19.
+- **Misiones 6 a 18 y La Prueba**: usuarios, permisos, equipo y programas, `nano` y scripts, con las órdenes del motor que necesitan.
+- **Rangos**: son provisionales.
+- **Mapa** (`src/ui/nave/redMetro.ts`): tiene 14 estaciones dibujadas y harán falta 19.
 - **Editor**: `EditorTexto` es provisional. Lo sustituirá una imitación de `nano`.
-- **Pruebas**: al llegar las primeras transparencias, añadir la que compara sus consolas con lo que responde el motor.
 
 Sin las variables de Firebase, la web funciona en **modo local** (sin cuentas, progreso en el navegador). Para poner en marcha Firebase: [docs/guia_firebase.md](docs/guia_firebase.md).
 
@@ -54,8 +52,8 @@ npm run test:reglas  # reglas de Firestore con el emulador (necesita Java)
 src/
   marca.ts     nombre visible e identificador interno
   config.ts    ajustes generales
-  engine/      motor del terminal, sin DOM (provisional)
-  content/     misiones y textos como datos tipados (vacío)
+  engine/      motor del terminal, sin DOM
+  content/     misiones y textos como datos tipados
   game/        validadores, XP, estrellas, rangos, logros, Prueba, Laboratorio
   profesor/    CSV de usuarios y cifras del panel
   firebase/    Auth y Firestore

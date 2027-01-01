@@ -1,12 +1,22 @@
 // Laboratorio (GDD 13): terminal libre. Su disco se guarda en este navegador, por usuario
 // (`bashquest:{clave}:lab`), y nunca se sube a la red.
 
-import { type Politica, type SemillaVfs, Shell, type VfsJson, Vfs, deserializarVfs, formatearRuta, rutaAbsoluta, serializarVfs } from '../engine';
+import { SISTEMA } from '../content/missions/sistema';
+import { CASA, type Politica, type SemillaVfs, Shell, type VfsJson, Vfs, deserializarVfs, formatearRuta, rutaAbsoluta, serializarVfs } from '../engine';
 
-/** Disco inicial. Provisional: solo la carpeta personal, hasta que haya motor y misiones. */
-export const SEMILLA_LABORATORIO: SemillaVfs = { home: { alumno: {} } };
+/** Disco inicial: el sistema y una carpeta personal con algo que tocar. */
+export const SEMILLA_LABORATORIO: SemillaVfs = {
+  ...SISTEMA,
+  home: {
+    neo: {
+      Documentos: { 'leeme.txt': 'Esto es tu laboratorio: aquí puedes probar y romper lo que quieras.\n', 'tripulacion.txt': 'Trinity\nNeo\nMouse\nApoc\nMorfeo\nSwitch\nTanque\n' },
+      Descargas: {},
+      '.oculto.txt': 'Me has encontrado.\n',
+    },
+  },
+};
 
-export const CWD_LABORATORIO = '/home/alumno';
+export const CWD_LABORATORIO = CASA;
 
 export interface EstadoLaboratorio {
   version: 1;
@@ -33,6 +43,7 @@ export function laboratorioNuevo(politica: Politica): Shell {
 function desdeEstado(e: EstadoLaboratorio, politica: Politica): Shell | null {
   try {
     const vfs = deserializarVfs(e.vfs);
+    if (!vfs.esCarpeta(rutaAbsoluta(CASA))) return null; // de cuando el usuario era otro
     const cwd = vfs.esCarpeta(rutaAbsoluta(e.cwd)) ? e.cwd : CWD_LABORATORIO;
     return new Shell({ vfs, cwdInicial: cwd, politica });
   } catch {

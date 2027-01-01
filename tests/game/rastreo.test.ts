@@ -53,7 +53,7 @@ describe('escenario tras ser localizado', () => {
   it('conserva los scripts del alumno y el historial, y deshace lo demás', () => {
     const [m] = MISIONES_DE_PRUEBA;
     const [reto] = m.retos;
-    const ruta = (f: string) => rutaAbsoluta(`/home/alumno/${f}`);
+    const ruta = (f: string) => rutaAbsoluta(`/home/neo/${f}`);
     const s = crearEscenario(m, reto);
     s.vfs.escribirFichero(ruta('mio.sh'), 'mio');
     s.vfs.escribirFichero(ruta('serie.sh'), 'arreglado');

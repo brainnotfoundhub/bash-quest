@@ -6,4 +6,6 @@ export * from './io';
 export * from './politica';
 export * from './rutas';
 export * from './shell';
+export { USUARIO, EQUIPO, CASA } from './usuarios';
+export { comparar } from './orden';
 export * from './vfs';
