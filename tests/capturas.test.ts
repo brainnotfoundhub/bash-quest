@@ -1,7 +1,7 @@
 // El motor contra la captura de un equipo real (Linux Mint 22.3 en español, 31/12/2026): cada orden tiene
 // que responder lo mismo. Se comparan texto y código de salida.
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { type Entrada, Interrupcion, type Salida, Shell, Vfs } from '../src/engine';
 import { cifrar } from '../src/engine/cuentas';
 import { SISTEMA } from '../src/content/missions/sistema';
@@ -18,6 +18,14 @@ const CUENTAS = {
   hostname: 'nave\n',
   hosts: '127.0.0.1 localhost\n127.0.1.1 nave\n',
 };
+
+// Con el reloj del día de la captura: `cal` y el cambio de contraseña de /etc/shadow dependen de la fecha.
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 31, 12) });
+});
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 type Caso = { fichero?: string; texto?: string; orden?: string; teclas?: string[]; codigo?: number; salida?: string };
 
